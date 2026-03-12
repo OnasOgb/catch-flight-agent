@@ -1,58 +1,47 @@
 import { motion } from "framer-motion";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Plane, Radar, User, Shield, Scroll, Scale, Brain, Lock } from "lucide-react";
+import { Plane, Shield, Lock, BookOpen } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import AppHeader from "@/components/AppHeader";
 
 const AboutPage = () => (
   <div className="min-h-screen bg-background">
-    <header className="flex items-center justify-between px-6 py-3 border-b border-border glass-surface">
-      <a href="/dashboard" className="flex items-center gap-3">
-        <Plane className="w-5 h-5 text-primary" />
-        <span className="font-bold font-display text-lg gradient-neon-text">Catch Flights</span>
-      </a>
-      <nav className="flex items-center gap-1">
-        {[
-          { label: "Dashboard", href: "/dashboard", icon: Radar },
-          { label: "Profile", href: "/profile", icon: User },
-          { label: "About", href: "/about", icon: Shield },
-        ].map(item => (
-          <a key={item.label} href={item.href}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono transition-all ${item.href === "/about" ? "text-primary bg-primary/10" : "text-muted-foreground hover:text-foreground hover:bg-secondary"}`}>
-            <item.icon className="w-3.5 h-3.5" />{item.label}
-          </a>
-        ))}
-      </nav>
-    </header>
+    <AppHeader activePage="about" />
 
-    <div className="max-w-3xl mx-auto px-6 py-10">
+    <div className="max-w-2xl mx-auto px-6 py-10">
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-        <h1 className="text-3xl font-bold font-display gradient-neon-text mb-2">About Catch Flights</h1>
-        <p className="text-muted-foreground text-sm font-mono mb-8">Autonomous AI Travel • Established 2026</p>
+        <h1 className="text-2xl font-extrabold text-foreground mb-1">About Catch Flights</h1>
+        <p className="text-muted-foreground mb-8">Your AI-powered travel assistant</p>
       </motion.div>
 
       <Tabs defaultValue="mission" className="space-y-6">
-        <TabsList className="bg-secondary/50 border border-border">
-          <TabsTrigger value="mission" className="font-mono text-xs"><Plane className="w-3.5 h-3.5 mr-1.5" />Mission</TabsTrigger>
-          <TabsTrigger value="tos" className="font-mono text-xs"><Scroll className="w-3.5 h-3.5 mr-1.5" />Terms of Service</TabsTrigger>
-          <TabsTrigger value="governance" className="font-mono text-xs"><Lock className="w-3.5 h-3.5 mr-1.5" />Governance</TabsTrigger>
+        <TabsList className="bg-secondary/50 h-11">
+          <TabsTrigger value="mission" className="text-sm font-semibold px-5">
+            <Plane className="w-4 h-4 mr-2" /> Our Mission
+          </TabsTrigger>
+          <TabsTrigger value="tos" className="text-sm font-semibold px-5">
+            <BookOpen className="w-4 h-4 mr-2" /> Terms
+          </TabsTrigger>
+          <TabsTrigger value="privacy" className="text-sm font-semibold px-5">
+            <Lock className="w-4 h-4 mr-2" /> Privacy
+          </TabsTrigger>
         </TabsList>
 
-        <TabsContent value="mission" className="space-y-6">
-          <div className="gradient-card rounded-xl p-8 border border-border space-y-6">
-            <h2 className="text-2xl font-bold font-display text-foreground">Zero-Touch Travel</h2>
+        <TabsContent value="mission">
+          <div className="bg-card rounded-2xl p-8 border border-border shadow-sm space-y-6">
+            <h2 className="text-xl font-bold text-foreground">Travel should be effortless</h2>
             <p className="text-muted-foreground leading-relaxed">
-              Catch Flights was built on a single belief: <span className="text-primary font-semibold">travel should execute itself</span>. 
-              Our agentic AI doesn't just search—it catches, books, and manages your entire travel lifecycle autonomously.
+              We built Catch Flights so you never have to stress about travel again. Our AI finds the best flights, handles bookings, and manages disruptions — all so you can focus on the journey, not the logistics.
             </p>
-            <div className="grid sm:grid-cols-3 gap-4 pt-4">
+            <div className="grid sm:grid-cols-3 gap-4">
               {[
-                { stat: "400+", label: "Sources Scanned" },
-                { stat: "< 3s", label: "Avg. Catch Time" },
-                { stat: "99.2%", label: "Uptime SLA" },
+                { stat: "400+", label: "Sources checked" },
+                { stat: "< 3s", label: "Average search time" },
+                { stat: "99.2%", label: "Uptime" },
               ].map((s, i) => (
-                <div key={i} className="text-center p-4 bg-secondary/50 rounded-xl border border-border">
-                  <p className="text-2xl font-bold text-primary font-display">{s.stat}</p>
-                  <p className="text-xs text-muted-foreground font-mono">{s.label}</p>
+                <div key={i} className="text-center p-4 bg-secondary/50 rounded-xl">
+                  <p className="text-2xl font-extrabold text-primary">{s.stat}</p>
+                  <p className="text-xs text-muted-foreground">{s.label}</p>
                 </div>
               ))}
             </div>
@@ -60,31 +49,16 @@ const AboutPage = () => (
         </TabsContent>
 
         <TabsContent value="tos">
-          <div className="gradient-card rounded-xl p-8 border border-border">
-            <h2 className="text-xl font-bold font-display text-foreground mb-6 flex items-center gap-2">
-              <Scale className="w-5 h-5 text-primary" /> AI-Native Terms of Service
-            </h2>
+          <div className="bg-card rounded-2xl p-8 border border-border shadow-sm">
             <Accordion type="single" collapsible className="space-y-2">
               {[
-                {
-                  title: "Agentic Mandate",
-                  icon: Brain,
-                  content: "By setting your Autonomy Level to 'Semi-Auto' or 'Full Agentic,' you grant Catch Flights limited Power of Attorney to execute bookings, modifications, and cancellations on your behalf within the guardrails you define. This mandate is revocable at any time."
-                },
-                {
-                  title: "Hallucination Disclaimer",
-                  icon: Shield,
-                  content: "While our agents achieve 99.7% factual accuracy, AI systems may occasionally produce inaccurate information. You must verify the Pre-Flight Checklist (baggage, visa, schedule) before confirming any booking. Catch Flights is not liable for unverified information."
-                },
-                {
-                  title: "Liability & EU AI Act Compliance",
-                  icon: Scale,
-                  content: "Catch Flights operates as a 'high-risk AI system' under the EU AI Act for financial transactions. We maintain full audit trails, human oversight mechanisms, and model transparency. For transactions exceeding €5,000, human confirmation is mandatory regardless of autonomy settings."
-                },
+                { title: "How booking works", content: "When you set your preferences to 'Help me decide' or 'Handle it all,' you're giving Catch Flights permission to book flights on your behalf within your budget and preferences. You can change this at any time." },
+                { title: "Accuracy & verification", content: "Our AI is highly accurate, but please always review the booking summary before confirming. Details like baggage allowance and visa requirements should be verified." },
+                { title: "Refunds & compensation", content: "We automatically file compensation claims for qualifying delays under EU261. Refund policies follow the airline's terms and conditions." },
               ].map((item, i) => (
-                <AccordionItem key={i} value={`item-${i}`} className="border border-border rounded-lg px-4 bg-secondary/30">
-                  <AccordionTrigger className="text-sm font-display text-foreground hover:no-underline">
-                    <span className="flex items-center gap-2"><item.icon className="w-4 h-4 text-primary" />{item.title}</span>
+                <AccordionItem key={i} value={`item-${i}`} className="border border-border rounded-xl px-4">
+                  <AccordionTrigger className="text-sm font-semibold text-foreground hover:no-underline">
+                    {item.title}
                   </AccordionTrigger>
                   <AccordionContent className="text-sm text-muted-foreground leading-relaxed">
                     {item.content}
@@ -95,23 +69,21 @@ const AboutPage = () => (
           </div>
         </TabsContent>
 
-        <TabsContent value="governance">
-          <div className="gradient-card rounded-xl p-8 border border-border space-y-6">
-            <h2 className="text-xl font-bold font-display text-foreground flex items-center gap-2">
-              <Lock className="w-5 h-5 text-primary" /> Model Governance
+        <TabsContent value="privacy">
+          <div className="bg-card rounded-2xl p-8 border border-border shadow-sm space-y-4">
+            <h2 className="text-xl font-bold text-foreground flex items-center gap-2">
+              <Shield className="w-5 h-5 text-primary" /> Your data is safe
             </h2>
-            <div className="space-y-4">
-              {[
-                { title: "Data Isolation", desc: "Your travel data is never used for model training. All inference runs in isolated containers with no cross-tenant data access." },
-                { title: "Model Transparency", desc: "Every AI decision is logged in your Security Audit with the model used, timestamp, and reasoning chain. Full XAI (Explainable AI) is available on every recommendation." },
-                { title: "NHI Governance", desc: "Non-Human Identity profiles are governed by industry-standard credential rotation, least-privilege access, and real-time anomaly detection for financial transactions." },
-              ].map((item, i) => (
-                <div key={i} className="p-4 bg-secondary/50 rounded-xl border border-border">
-                  <h3 className="text-sm font-semibold font-display text-foreground mb-1">{item.title}</h3>
-                  <p className="text-xs text-muted-foreground leading-relaxed">{item.desc}</p>
-                </div>
-              ))}
-            </div>
+            {[
+              { title: "We never sell your data", desc: "Your travel information stays private and is never shared with advertisers." },
+              { title: "Encrypted & secure", desc: "All personal data and payment information is encrypted using industry-standard security." },
+              { title: "You're in control", desc: "You can delete your account and all associated data at any time." },
+            ].map((item, i) => (
+              <div key={i} className="p-4 bg-secondary/50 rounded-xl">
+                <h3 className="text-sm font-bold text-foreground mb-1">{item.title}</h3>
+                <p className="text-sm text-muted-foreground">{item.desc}</p>
+              </div>
+            ))}
           </div>
         </TabsContent>
       </Tabs>

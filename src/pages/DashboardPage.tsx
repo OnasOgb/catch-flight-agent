@@ -2,127 +2,125 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
-import { Plane, Radar, User, AlertTriangle, Cpu, Shield } from "lucide-react";
+import { Plane, Search, AlertTriangle, Clock, Star, MapPin } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import AppHeader from "@/components/AppHeader";
 import PilotChat from "@/components/PilotChat";
-import RadarCanvas from "@/components/RadarCanvas";
-import ReasoningLog from "@/components/ReasoningLog";
 import PreFlightModal from "@/components/PreFlightModal";
+
+const flights = [
+  { id: 1, airline: "Delta", flight: "DL 402", from: "JFK", to: "LHR", price: 489, departure: "08:30", arrival: "20:15", duration: "7h 45m", onTime: 94, badge: "Best Value" },
+  { id: 2, airline: "British Airways", flight: "BA 178", from: "JFK", to: "LHR", price: 542, departure: "21:00", arrival: "09:05+1", duration: "8h 05m", onTime: 88, badge: "Red-Eye" },
+  { id: 3, airline: "Norse Atlantic", flight: "N0 102", from: "JFK", to: "LGW", price: 299, departure: "17:30", arrival: "05:45+1", duration: "8h 15m", onTime: 79, badge: "Budget" },
+];
 
 const DashboardPage = () => {
   const [showPreFlight, setShowPreFlight] = useState(false);
 
   return (
     <div className="h-screen flex flex-col bg-background">
-      {/* Header */}
-      <header className="flex items-center justify-between px-6 py-3 border-b border-border glass-surface">
-        <div className="flex items-center gap-3">
-          <Plane className="w-5 h-5 text-primary" />
-          <span className="font-bold font-display text-foreground text-lg gradient-neon-text">Catch Flights</span>
-        </div>
+      <AppHeader activePage="dashboard" />
 
-        <div className="flex items-center gap-4">
-          <Badge variant="outline" className="font-mono text-xs border-primary/30 text-primary gap-1">
-            <Cpu className="w-3 h-3" /> Eco-Mode
-          </Badge>
-
-          <nav className="flex items-center gap-1">
-            {[
-              { label: "Dashboard", href: "/dashboard", icon: Radar },
-              { label: "Profile", href: "/profile", icon: User },
-              { label: "About", href: "/about", icon: Shield },
-            ].map(item => (
-              <a
-                key={item.label}
-                href={item.href}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono text-muted-foreground hover:text-foreground hover:bg-secondary transition-all"
-              >
-                <item.icon className="w-3.5 h-3.5" />
-                {item.label}
-              </a>
-            ))}
-          </nav>
-        </div>
-      </header>
-
-      {/* Main content */}
       <div className="flex-1 flex overflow-hidden">
-        <Tabs defaultValue="radar" className="flex-1 flex flex-col">
-          <div className="border-b border-border px-4">
-            <TabsList className="bg-transparent h-10">
-              <TabsTrigger value="radar" className="font-mono text-xs data-[state=active]:text-primary data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none">
-                <Radar className="w-3.5 h-3.5 mr-1.5" /> Radar
-              </TabsTrigger>
-              <TabsTrigger value="trips" className="font-mono text-xs data-[state=active]:text-primary data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none">
-                <Plane className="w-3.5 h-3.5 mr-1.5" /> My Trips
-              </TabsTrigger>
-            </TabsList>
-          </div>
+        {/* Left: Chat */}
+        <div className="w-[380px] flex-shrink-0 border-r border-border">
+          <PilotChat />
+        </div>
 
-          <div className="flex-1 flex overflow-hidden">
-            {/* Left: Pilot */}
-            <div className="w-[400px] flex-shrink-0 flex flex-col">
-              <PilotChat />
-              <ReasoningLog />
+        {/* Right: Content */}
+        <div className="flex-1 overflow-y-auto">
+          <Tabs defaultValue="flights" className="h-full flex flex-col">
+            <div className="border-b border-border px-6 pt-4">
+              <TabsList className="bg-secondary/50 h-11">
+                <TabsTrigger value="flights" className="text-sm font-semibold px-5">
+                  <Search className="w-4 h-4 mr-2" /> Find Flights
+                </TabsTrigger>
+                <TabsTrigger value="trips" className="text-sm font-semibold px-5">
+                  <Plane className="w-4 h-4 mr-2" /> My Trips
+                </TabsTrigger>
+              </TabsList>
             </div>
 
-            {/* Right: Radar / Trips */}
-            <div className="flex-1 border-l border-border">
-              <TabsContent value="radar" className="h-full m-0">
-                <RadarCanvas />
-              </TabsContent>
-              <TabsContent value="trips" className="h-full m-0 p-6">
-                <div className="space-y-4">
-                  {/* Active trip with disruption */}
+            <TabsContent value="flights" className="flex-1 p-6">
+              <div className="max-w-2xl mx-auto space-y-4">
+                <div className="flex items-center gap-2 mb-2">
+                  <MapPin className="w-5 h-5 text-primary" />
+                  <h2 className="text-lg font-bold text-foreground">JFK → LHR</h2>
+                  <Badge className="bg-primary/10 text-primary border-0 text-xs">3 flights found</Badge>
+                </div>
+
+                {flights.map((flight, i) => (
                   <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    className="gradient-card rounded-xl p-5 border border-warning/30"
+                    key={flight.id}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: i * 0.1 }}
+                    className="bg-card rounded-2xl p-5 border border-border shadow-sm hover:shadow-md transition-shadow cursor-pointer"
+                    onClick={() => setShowPreFlight(true)}
                   >
                     <div className="flex items-center justify-between mb-3">
-                      <div className="flex items-center gap-2">
-                        <span className="font-display font-semibold text-foreground">JFK → CDG</span>
-                        <Badge variant="outline" className="border-warning text-warning text-xs font-mono animate-pulse-glow">
-                          <AlertTriangle className="w-3 h-3 mr-1" /> Delay Detected
-                        </Badge>
-                      </div>
-                      <span className="text-xs font-mono text-muted-foreground">Mar 15, 2026</span>
+                      <span className="text-sm text-muted-foreground">{flight.airline} • {flight.flight}</span>
+                      <Badge className="bg-primary/10 text-primary border-0 text-xs font-semibold">{flight.badge}</Badge>
                     </div>
-                    <p className="text-sm text-muted-foreground mb-3">AF 007 • Delayed 2h 15m • Gate B42</p>
-                    <div className="bg-warning/5 rounded-lg p-3 border border-warning/20">
-                      <p className="text-xs font-mono text-warning">
-                        ⚡ Auto-scanning alternatives + filing EU261 compensation claim...
-                      </p>
+
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-6">
+                        <div>
+                          <p className="text-2xl font-extrabold text-foreground">{flight.from}</p>
+                          <p className="text-sm text-muted-foreground">{flight.departure}</p>
+                        </div>
+                        <div className="flex items-center gap-2 text-muted-foreground">
+                          <div className="w-10 h-px bg-border" />
+                          <Plane className="w-4 h-4 text-primary" />
+                          <div className="w-10 h-px bg-border" />
+                        </div>
+                        <div>
+                          <p className="text-2xl font-extrabold text-foreground">{flight.to}</p>
+                          <p className="text-sm text-muted-foreground">{flight.arrival}</p>
+                        </div>
+                      </div>
+                      <p className="text-3xl font-extrabold text-primary">${flight.price}</p>
+                    </div>
+
+                    <div className="flex items-center gap-4 mt-3 text-sm text-muted-foreground">
+                      <span className="flex items-center gap-1"><Clock className="w-4 h-4" /> {flight.duration}</span>
+                      <span className="flex items-center gap-1"><Star className="w-4 h-4" /> {flight.onTime}% on-time</span>
+                      <span>Direct</span>
                     </div>
                   </motion.div>
+                ))}
+              </div>
+            </TabsContent>
 
-                  {/* Upcoming trip */}
-                  <div className="gradient-card rounded-xl p-5 border border-border">
-                    <div className="flex items-center justify-between mb-3">
-                      <div className="flex items-center gap-2">
-                        <span className="font-display font-semibold text-foreground">LHR → NRT</span>
-                        <Badge variant="outline" className="border-terminal text-terminal text-xs font-mono">
-                          On Schedule
-                        </Badge>
-                      </div>
-                      <span className="text-xs font-mono text-muted-foreground">Apr 2, 2026</span>
-                    </div>
-                    <p className="text-sm text-muted-foreground">BA 5 • Terminal 5 • Seat 14A</p>
+            <TabsContent value="trips" className="flex-1 p-6">
+              <div className="max-w-2xl mx-auto space-y-4">
+                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+                  className="bg-card rounded-2xl p-5 border-2 border-warning/30 shadow-sm">
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-lg font-bold text-foreground">JFK → CDG</span>
+                    <Badge className="bg-warning/10 text-warning border-0 text-xs font-semibold gap-1">
+                      <AlertTriangle className="w-3 h-3" /> Delayed
+                    </Badge>
                   </div>
-                </div>
-              </TabsContent>
-            </div>
-          </div>
-        </Tabs>
-      </div>
+                  <p className="text-sm text-muted-foreground mb-3">AF 007 • Mar 15, 2026 • Delayed 2h 15m</p>
+                  <div className="bg-warning/5 rounded-xl p-3">
+                    <p className="text-sm text-warning font-semibold">
+                      ⚡ Scanning alternatives & filing compensation...
+                    </p>
+                  </div>
+                </motion.div>
 
-      {/* Catch button */}
-      <div className="border-t border-border px-6 py-3 flex justify-end glass-surface">
-        <button
-          onClick={() => setShowPreFlight(true)}
-          className="px-6 py-2.5 rounded-xl bg-primary text-primary-foreground font-semibold font-display text-sm neon-shadow hover:shadow-[0_0_40px_hsl(var(--neon-teal)/0.4)] transition-all duration-300"
-        >
-          Catch This Flight →
-        </button>
+                <div className="bg-card rounded-2xl p-5 border border-border shadow-sm">
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-lg font-bold text-foreground">LHR → NRT</span>
+                    <Badge className="bg-success/10 text-success border-0 text-xs font-semibold">On Schedule</Badge>
+                  </div>
+                  <p className="text-sm text-muted-foreground">BA 5 • Apr 2, 2026 • Seat 14A</p>
+                </div>
+              </div>
+            </TabsContent>
+          </Tabs>
+        </div>
       </div>
 
       <PreFlightModal open={showPreFlight} onClose={() => setShowPreFlight(false)} />
