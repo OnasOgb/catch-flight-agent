@@ -2,107 +2,61 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
-import { Globe, Radar, ShieldCheck, Plane, ChevronRight, ChevronLeft, Fingerprint } from "lucide-react";
-
-const steps = [
-  { title: "How It Works", icon: Radar },
-  { title: "Travel DNA", icon: Fingerprint },
-  { title: "Autonomy Level", icon: ShieldCheck },
-];
+import { Globe, Search, ShieldCheck, Plane, ChevronRight, ChevronLeft } from "lucide-react";
 
 const howItWorksCards = [
-  {
-    icon: Globe,
-    title: "Global Radar Scanning",
-    desc: "Our AI agents continuously scan 400+ sources across airlines, OTAs, and private deals in real-time.",
-  },
-  {
-    icon: Radar,
-    title: "Autonomous Catching",
-    desc: "When a price drops below your threshold, the agent locks it in—no hesitation, no missed deals.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Disruption Shield",
-    desc: "Flight cancelled? The agent auto-rebooks, files EU261 compensation, and notifies you after it's resolved.",
-  },
+  { icon: Globe, title: "We scan everything", desc: "Our AI checks 400+ airlines and travel sites to find you the best deals." },
+  { icon: Search, title: "We catch the best price", desc: "When a great deal appears, we lock it in for you instantly." },
+  { icon: ShieldCheck, title: "We handle problems", desc: "Flight cancelled? We rebook you and file for compensation automatically." },
 ];
 
 const autonomyLevels = [
-  { label: "Manual", desc: "Full control. Agent suggests, you confirm every action.", value: 0 },
-  { label: "Semi-Auto", desc: "Agent books within your guardrails. Alerts on exceptions.", value: 50 },
-  { label: "Full Agentic", desc: "Zero-touch. Agent handles everything autonomously.", value: 100 },
+  { label: "I decide everything", desc: "We suggest options, you make all the choices.", value: 0 },
+  { label: "Help me decide", desc: "We book within your preferences. You approve exceptions.", value: 50 },
+  { label: "Handle it all", desc: "We take care of everything automatically.", value: 100 },
 ];
 
 const OnboardingPage = () => {
   const [step, setStep] = useState(0);
   const [homeAirport, setHomeAirport] = useState("");
-  const [ffNumber, setFfNumber] = useState("");
-  const [passportCountry, setPassportCountry] = useState("");
   const [autonomy, setAutonomy] = useState([50]);
 
   const currentLevel = autonomyLevels.reduce((prev, curr) =>
     Math.abs(curr.value - autonomy[0]) < Math.abs(prev.value - autonomy[0]) ? curr : prev
   );
 
-  const handleFinish = () => {
-    window.location.href = "/dashboard";
-  };
-
   return (
-    <div className="min-h-screen gradient-hero flex flex-col relative overflow-hidden">
-      <div className="absolute inset-0 radar-grid opacity-20" />
-
-      {/* Progress bar */}
-      <div className="relative z-10 w-full px-6 pt-6">
-        <div className="max-w-2xl mx-auto flex items-center gap-2">
-          {steps.map((s, i) => (
-            <div key={i} className="flex items-center flex-1">
-              <div className={`flex items-center gap-2 text-xs font-mono ${i <= step ? "text-primary" : "text-muted-foreground"}`}>
-                <div className={`w-8 h-8 rounded-lg flex items-center justify-center border transition-all ${i <= step ? "border-primary bg-primary/10 neon-shadow" : "border-border bg-secondary"}`}>
-                  <s.icon className="w-4 h-4" />
-                </div>
-                <span className="hidden sm:inline">{s.title}</span>
-              </div>
-              {i < steps.length - 1 && (
-                <div className={`flex-1 h-px mx-3 ${i < step ? "bg-primary" : "bg-border"}`} />
-              )}
-            </div>
+    <div className="min-h-screen bg-background flex flex-col">
+      {/* Progress */}
+      <div className="px-6 pt-8 pb-4">
+        <div className="max-w-lg mx-auto flex gap-2">
+          {[0, 1, 2].map(i => (
+            <div key={i} className={`flex-1 h-2 rounded-full transition-colors ${i <= step ? "bg-primary" : "bg-secondary"}`} />
           ))}
         </div>
       </div>
 
       {/* Content */}
-      <div className="flex-1 flex items-center justify-center relative z-10 px-6">
-        <div className="w-full max-w-2xl">
+      <div className="flex-1 flex items-center justify-center px-6">
+        <div className="w-full max-w-lg">
           <AnimatePresence mode="wait">
             {step === 0 && (
-              <motion.div
-                key="step0"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                className="space-y-8"
-              >
+              <motion.div key="s0" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} className="space-y-8">
                 <div className="text-center">
-                  <h2 className="text-3xl font-bold font-display gradient-neon-text mb-2">Agent Calibration</h2>
-                  <p className="text-muted-foreground text-sm font-mono">Understanding how your AI pilot operates</p>
+                  <h2 className="text-2xl font-extrabold text-foreground mb-2">How Catch Flights works</h2>
+                  <p className="text-muted-foreground">Here's what your AI travel assistant does for you</p>
                 </div>
-
-                <div className="grid gap-4 sm:grid-cols-3">
+                <div className="space-y-4">
                   {howItWorksCards.map((card, i) => (
-                    <motion.div
-                      key={i}
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.2 + i * 0.15 }}
-                      className="glass-surface rounded-xl p-6 border-glow group hover:border-primary/40 transition-all cursor-default"
-                    >
-                      <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:neon-shadow transition-all">
-                        <card.icon className="w-5 h-5 text-primary" />
+                    <motion.div key={i} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 + i * 0.1 }}
+                      className="bg-card rounded-2xl p-5 border border-border shadow-sm flex items-start gap-4">
+                      <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
+                        <card.icon className="w-6 h-6 text-primary" />
                       </div>
-                      <h3 className="font-semibold font-display text-foreground text-sm mb-2">{card.title}</h3>
-                      <p className="text-muted-foreground text-xs leading-relaxed">{card.desc}</p>
+                      <div>
+                        <h3 className="font-bold text-foreground mb-1">{card.title}</h3>
+                        <p className="text-sm text-muted-foreground">{card.desc}</p>
+                      </div>
                     </motion.div>
                   ))}
                 </div>
@@ -110,94 +64,34 @@ const OnboardingPage = () => {
             )}
 
             {step === 1 && (
-              <motion.div
-                key="step1"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                className="space-y-8"
-              >
+              <motion.div key="s1" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} className="space-y-8">
                 <div className="text-center">
-                  <h2 className="text-3xl font-bold font-display gradient-neon-text mb-2">Travel DNA</h2>
-                  <p className="text-muted-foreground text-sm font-mono">Configure your agent's knowledge base</p>
+                  <h2 className="text-2xl font-extrabold text-foreground mb-2">Where do you fly from?</h2>
+                  <p className="text-muted-foreground">Tell us your home airport so we can find the best routes</p>
                 </div>
-
-                <div className="glass-surface rounded-xl p-8 space-y-6 border-glow max-w-lg mx-auto">
-                  <div className="space-y-2">
-                    <label className="text-xs font-mono text-muted-foreground uppercase tracking-wider flex items-center gap-2">
-                      <Plane className="w-3 h-3 text-primary" /> Home Airport
-                    </label>
-                    <input
-                      value={homeAirport}
-                      onChange={(e) => setHomeAirport(e.target.value)}
-                      placeholder="e.g. JFK, LHR, NRT"
-                      className="w-full h-12 px-4 rounded-lg bg-secondary border border-border text-foreground placeholder:text-muted-foreground/50 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
-                    />
-                  </div>
-
-                  <div className="space-y-2">
-                    <label className="text-xs font-mono text-muted-foreground uppercase tracking-wider">Frequent Flyer #</label>
-                    <input
-                      value={ffNumber}
-                      onChange={(e) => setFfNumber(e.target.value)}
-                      placeholder="e.g. AA-123456789"
-                      className="w-full h-12 px-4 rounded-lg bg-secondary border border-border text-foreground placeholder:text-muted-foreground/50 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
-                    />
-                  </div>
-
-                  <div className="space-y-2">
-                    <label className="text-xs font-mono text-muted-foreground uppercase tracking-wider flex items-center gap-2">
-                      <ShieldCheck className="w-3 h-3 text-primary" /> Passport Country
-                    </label>
-                    <input
-                      value={passportCountry}
-                      onChange={(e) => setPassportCountry(e.target.value)}
-                      placeholder="e.g. United States"
-                      className="w-full h-12 px-4 rounded-lg bg-secondary border border-border text-foreground placeholder:text-muted-foreground/50 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
-                    />
-                    <p className="text-xs text-muted-foreground/60 font-mono">Data encrypted • Used for visa checks only</p>
-                  </div>
+                <div className="bg-card rounded-2xl p-6 border border-border shadow-sm space-y-4">
+                  <label className="text-sm font-semibold text-foreground">Home Airport</label>
+                  <input
+                    value={homeAirport}
+                    onChange={(e) => setHomeAirport(e.target.value)}
+                    placeholder="e.g. JFK, LAX, LHR"
+                    className="w-full h-14 px-5 rounded-xl bg-secondary border border-border text-foreground placeholder:text-muted-foreground/50 text-base focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all"
+                  />
                 </div>
               </motion.div>
             )}
 
             {step === 2 && (
-              <motion.div
-                key="step2"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                className="space-y-8"
-              >
+              <motion.div key="s2" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} className="space-y-8">
                 <div className="text-center">
-                  <h2 className="text-3xl font-bold font-display gradient-neon-text mb-2">Autonomy Level</h2>
-                  <p className="text-muted-foreground text-sm font-mono">Set your agent's permission boundary</p>
+                  <h2 className="text-2xl font-extrabold text-foreground mb-2">How much help do you want?</h2>
+                  <p className="text-muted-foreground">You can change this anytime</p>
                 </div>
-
-                <div className="glass-surface rounded-xl p-8 space-y-8 border-glow max-w-lg mx-auto">
-                  <div className="space-y-4">
-                    <Slider
-                      value={autonomy}
-                      onValueChange={setAutonomy}
-                      min={0}
-                      max={100}
-                      step={50}
-                      className="w-full"
-                    />
-                    <div className="flex justify-between text-xs font-mono text-muted-foreground">
-                      <span>Manual</span>
-                      <span>Semi-Auto</span>
-                      <span>Full Agentic</span>
-                    </div>
-                  </div>
-
-                  <motion.div
-                    key={currentLevel.label}
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    className="text-center p-6 rounded-xl bg-primary/5 border border-primary/20"
-                  >
-                    <h3 className="text-xl font-bold text-primary font-display mb-2">{currentLevel.label}</h3>
+                <div className="bg-card rounded-2xl p-6 border border-border shadow-sm space-y-6">
+                  <Slider value={autonomy} onValueChange={setAutonomy} min={0} max={100} step={50} className="w-full" />
+                  <motion.div key={currentLevel.label} initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+                    className="text-center p-6 rounded-xl bg-primary/5">
+                    <h3 className="text-xl font-extrabold text-primary mb-2">{currentLevel.label}</h3>
                     <p className="text-sm text-muted-foreground">{currentLevel.desc}</p>
                   </motion.div>
                 </div>
@@ -208,24 +102,18 @@ const OnboardingPage = () => {
       </div>
 
       {/* Navigation */}
-      <div className="relative z-10 px-6 pb-8">
-        <div className="max-w-2xl mx-auto flex justify-between">
-          <Button
-            variant="glass"
-            onClick={() => setStep(s => s - 1)}
-            disabled={step === 0}
-            className="gap-2"
-          >
-            <ChevronLeft className="w-4 h-4" /> Back
+      <div className="px-6 pb-10">
+        <div className="max-w-lg mx-auto flex justify-between">
+          <Button variant="ghost" onClick={() => setStep(s => s - 1)} disabled={step === 0} className="gap-2">
+            <ChevronLeft className="w-5 h-5" /> Back
           </Button>
-
           {step < 2 ? (
-            <Button variant="neon" onClick={() => setStep(s => s + 1)} className="gap-2">
-              Continue <ChevronRight className="w-4 h-4" />
+            <Button onClick={() => setStep(s => s + 1)} className="gap-2">
+              Next <ChevronRight className="w-5 h-5" />
             </Button>
           ) : (
-            <Button variant="neon" onClick={handleFinish} className="gap-2">
-              Launch Agent <Plane className="w-4 h-4" />
+            <Button onClick={() => { window.location.href = "/dashboard"; }} className="gap-2">
+              Get Started <Plane className="w-5 h-5" />
             </Button>
           )}
         </div>

@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Button } from "@/components/ui/button";
-import { Plane, Luggage, ShieldCheck, DollarSign, CreditCard } from "lucide-react";
+import { Plane, Luggage, ShieldCheck, DollarSign, Check } from "lucide-react";
 
 interface PreFlightModalProps {
   open: boolean;
@@ -26,69 +26,56 @@ const PreFlightModal = ({ open, onClose }: PreFlightModalProps) => {
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="glass-surface border-border max-w-md">
+      <DialogContent className="bg-card border-border max-w-md rounded-2xl">
         <DialogHeader>
-          <DialogTitle className="font-display text-xl gradient-neon-text">Pre-Flight Checklist</DialogTitle>
+          <DialogTitle className="text-xl font-bold">Ready to book?</DialogTitle>
         </DialogHeader>
 
         <AnimatePresence mode="wait">
           {!booked ? (
-            <motion.div key="checklist" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="space-y-6 py-4">
-              <div className="space-y-4">
-                {[
-                  { key: "bags" as const, icon: Luggage, label: "Bags Included", detail: "1x checked bag (23kg) confirmed" },
-                  { key: "visa" as const, icon: ShieldCheck, label: "Visas Verified", detail: "US passport → UK: No visa required" },
-                  { key: "price" as const, icon: DollarSign, label: "Price Frozen", detail: "$489 locked for 15 minutes" },
-                ].map(item => (
-                  <label
-                    key={item.key}
-                    className="flex items-start gap-3 p-3 rounded-lg bg-secondary/50 border border-border hover:border-primary/30 transition-all cursor-pointer"
-                  >
-                    <Checkbox
-                      checked={checks[item.key]}
-                      onCheckedChange={(v) => setChecks(prev => ({ ...prev, [item.key]: !!v }))}
-                      className="mt-0.5 border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground"
-                    />
+            <motion.div key="checklist" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="space-y-5 py-2">
+              <p className="text-sm text-muted-foreground">Please confirm these details before booking:</p>
+
+              {[
+                { key: "bags" as const, icon: Luggage, label: "Bags included", detail: "1 checked bag (23kg)" },
+                { key: "visa" as const, icon: ShieldCheck, label: "Visa verified", detail: "US → UK: No visa needed" },
+                { key: "price" as const, icon: DollarSign, label: "Price locked", detail: "$489 for 15 minutes" },
+              ].map(item => (
+                <label key={item.key} className="flex items-center gap-4 p-4 rounded-xl bg-secondary/50 border border-border hover:border-primary/30 transition-all cursor-pointer">
+                  <Checkbox
+                    checked={checks[item.key]}
+                    onCheckedChange={(v) => setChecks(prev => ({ ...prev, [item.key]: !!v }))}
+                    className="border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground w-5 h-5"
+                  />
+                  <div className="flex items-center gap-3 flex-1">
+                    <item.icon className="w-5 h-5 text-primary" />
                     <div>
-                      <div className="flex items-center gap-2">
-                        <item.icon className="w-4 h-4 text-primary" />
-                        <span className="text-sm font-semibold text-foreground">{item.label}</span>
-                      </div>
-                      <p className="text-xs text-muted-foreground mt-0.5 font-mono">{item.detail}</p>
+                      <p className="font-semibold text-foreground">{item.label}</p>
+                      <p className="text-xs text-muted-foreground">{item.detail}</p>
                     </div>
-                  </label>
-                ))}
-              </div>
-
-              <div className="gradient-card rounded-xl p-4 border border-border">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-xs font-mono text-muted-foreground">DL 402 • JFK → LHR</p>
-                    <p className="text-2xl font-bold text-primary font-display">$489</p>
                   </div>
-                  <Plane className="w-8 h-8 text-primary/30" />
+                </label>
+              ))}
+
+              <div className="bg-secondary/50 rounded-xl p-4 flex items-center justify-between">
+                <div>
+                  <p className="text-sm text-muted-foreground">DL 402 • JFK → LHR</p>
+                  <p className="text-2xl font-extrabold text-primary">$489</p>
                 </div>
+                <Plane className="w-8 h-8 text-muted-foreground/30" />
               </div>
 
-              <Button variant="neon" className="w-full h-12 text-base" disabled={!allChecked} onClick={handleBook}>
-                <CreditCard className="w-4 h-4 mr-2" />
-                Catch This Flight
+              <Button className="w-full" disabled={!allChecked} onClick={handleBook}>
+                Book This Flight
               </Button>
             </motion.div>
           ) : (
-            <motion.div key="booked" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="py-8 text-center space-y-6">
-              <motion.div
-                className="w-24 h-16 mx-auto rounded-xl bg-gradient-to-br from-primary/80 to-primary neon-shadow flex items-center justify-center"
-                animate={{ rotateY: [90, 0], scale: [0.8, 1.05, 1] }}
-                transition={{ duration: 0.8, ease: [0.34, 1.56, 0.64, 1] }}
-              >
-                <CreditCard className="w-8 h-8 text-primary-foreground" />
-              </motion.div>
-              <div>
-                <h3 className="text-xl font-bold font-display text-foreground mb-1">Flight Caught! ✈️</h3>
-                <p className="text-sm text-muted-foreground font-mono">Virtual card minted • Bank-grade secured</p>
+            <motion.div key="booked" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="py-10 text-center space-y-4">
+              <div className="w-16 h-16 mx-auto rounded-full bg-success/10 flex items-center justify-center">
+                <Check className="w-8 h-8 text-success" />
               </div>
-              <p className="text-xs text-muted-foreground font-mono">Confirmation sent to your email</p>
+              <h3 className="text-xl font-bold text-foreground">Flight Booked! ✈️</h3>
+              <p className="text-sm text-muted-foreground">Confirmation sent to your email</p>
             </motion.div>
           )}
         </AnimatePresence>
