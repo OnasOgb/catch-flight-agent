@@ -1,17 +1,19 @@
+import { useState, useRef } from "react";
 import { motion } from "framer-motion";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Badge } from "@/components/ui/badge";
-import { User, MapPin, Globe, Plane, CreditCard, Shield, Clock, Flag } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { User, MapPin, Globe, Plane, CreditCard, Shield, Clock, Flag, Phone, Mail, Pencil, Camera, Check, X } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import AppHeader from "@/components/AppHeader";
+import { useToast } from "@/hooks/use-toast";
 
-const mockUser = {
+const defaultUser = {
   name: "Alex Johnson",
   email: "alex@example.com",
   avatar: "",
   nationality: "United States",
   location: "New York, NY",
-  homeAirport: "JFK — John F. Kennedy International",
+  homeAirport: "JFK",
   phone: "+1 (555) 123-4567",
   language: "English",
   frequentFlyer: "AA-••••••789",
@@ -20,26 +22,108 @@ const mockUser = {
 };
 
 const ProfilePage = () => {
+  const [user, setUser] = useState(defaultUser);
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState(defaultUser);
+  const [avatarPreview, setAvatarPreview] = useState("");
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const { toast } = useToast();
+
+  const handleAvatarClick = () => {
+    fileInputRef.current?.click();
+  };
+
+  const handleAvatarChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const url = URL.createObjectURL(file);
+      setAvatarPreview(url);
+      setDraft(d => ({ ...d, avatar: url }));
+    }
+  };
+
+  const handleSave = () => {
+    setUser(draft);
+    setEditing(false);
+    toast({ title: "Profile updated", description: "Your changes have been saved." });
+  };
+
+  const handleCancel = () => {
+    setDraft(user);
+    setAvatarPreview(user.avatar);
+    setEditing(false);
+  };
+
+  const handleEdit = () => {
+    setDraft(user);
+    setAvatarPreview(user.avatar);
+    setEditing(true);
+  };
+
+  const personalFields = [
+    { key: "name" as const, label: "Full Name", icon: User },
+    { key: "email" as const, label: "Email", icon: Mail },
+    { key: "phone" as const, label: "Phone", icon: Phone },
+    { key: "nationality" as const, label: "Nationality", icon: Flag },
+    { key: "location" as const, label: "Location", icon: MapPin },
+    { key: "language" as const, label: "Language", icon: Globe },
+  ];
+
+  const travelFields = [
+    { key: "homeAirport" as const, label: "Home Airport", icon: Plane },
+    { key: "frequentFlyer" as const, label: "Frequent Flyer", icon: CreditCard },
+    { key: "passportExpiry" as const, label: "Passport Expiry", icon: Shield },
+    { key: "baggageDefault" as const, label: "Baggage Default", icon: Globe },
+  ];
+
+  const displayAvatar = editing ? avatarPreview : user.avatar;
+  const displayName = editing ? draft.name : user.name;
+  const displayEmail = editing ? draft.email : user.email;
+  const displayLocation = editing ? draft.location : user.location;
+
   return (
     <div className="min-h-screen bg-background">
       <AppHeader activePage="profile" />
+      <input ref={fileInputRef} type="file" accept="image/*" className="hidden" onChange={handleAvatarChange} />
 
       <div className="max-w-2xl mx-auto px-6 py-10">
         {/* Profile header */}
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="flex items-center gap-5 mb-8">
-          <Avatar className="w-20 h-20">
-            <AvatarImage src={mockUser.avatar} />
-            <AvatarFallback className="bg-primary/10 text-primary text-2xl font-bold">
-              {mockUser.name.split(" ").map(n => n[0]).join("")}
-            </AvatarFallback>
-          </Avatar>
-          <div>
-            <h1 className="text-2xl font-extrabold text-foreground">{mockUser.name}</h1>
-            <p className="text-muted-foreground">{mockUser.email}</p>
+          <div className="relative group">
+            <Avatar className="w-20 h-20">
+              <AvatarImage src={displayAvatar} />
+              <AvatarFallback className="bg-primary/10 text-primary text-2xl font-bold">
+                {displayName.split(" ").map(n => n[0]).join("")}
+              </AvatarFallback>
+            </Avatar>
+            <button
+              onClick={handleAvatarClick}
+              className="absolute inset-0 rounded-full bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"
+            >
+              <Camera className="w-6 h-6 text-white" />
+            </button>
+          </div>
+          <div className="flex-1">
+            <h1 className="text-2xl font-extrabold text-foreground">{displayName}</h1>
+            <p className="text-muted-foreground">{displayEmail}</p>
             <div className="flex items-center gap-2 mt-1 text-sm text-muted-foreground">
-              <MapPin className="w-4 h-4" /> {mockUser.location}
+              <MapPin className="w-4 h-4" /> {displayLocation}
             </div>
           </div>
+          {!editing ? (
+            <Button variant="outline" onClick={handleEdit} className="gap-2">
+              <Pencil className="w-4 h-4" /> Edit
+            </Button>
+          ) : (
+            <div className="flex gap-2">
+              <Button variant="ghost" onClick={handleCancel} className="gap-1">
+                <X className="w-4 h-4" /> Cancel
+              </Button>
+              <Button onClick={handleSave} className="gap-1">
+                <Check className="w-4 h-4" /> Save
+              </Button>
+            </div>
+          )}
         </motion.div>
 
         <Tabs defaultValue="personal" className="space-y-6">
@@ -50,54 +134,58 @@ const ProfilePage = () => {
             <TabsTrigger value="travel" className="text-sm font-semibold px-5">
               <Plane className="w-4 h-4 mr-2" /> Travel Details
             </TabsTrigger>
-            <TabsTrigger value="security" className="text-sm font-semibold px-5">
+            <TabsTrigger value="activity" className="text-sm font-semibold px-5">
               <Shield className="w-4 h-4 mr-2" /> Activity
             </TabsTrigger>
           </TabsList>
 
           <TabsContent value="personal" className="space-y-3">
-            {[
-              { label: "Full Name", value: mockUser.name, icon: User },
-              { label: "Email", value: mockUser.email, icon: CreditCard },
-              { label: "Phone", value: mockUser.phone, icon: Globe },
-              { label: "Nationality", value: mockUser.nationality, icon: Flag },
-              { label: "Location", value: mockUser.location, icon: MapPin },
-              { label: "Language", value: mockUser.language, icon: Globe },
-            ].map((item, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}
+            {personalFields.map((item, i) => (
+              <motion.div key={item.key} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}
                 className="bg-card rounded-xl p-4 border border-border flex items-center gap-4">
-                <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
                   <item.icon className="w-5 h-5 text-primary" />
                 </div>
-                <div>
+                <div className="flex-1">
                   <p className="text-xs text-muted-foreground font-semibold uppercase tracking-wide">{item.label}</p>
-                  <p className="text-sm font-semibold text-foreground">{item.value}</p>
+                  {editing ? (
+                    <input
+                      value={draft[item.key]}
+                      onChange={e => setDraft(d => ({ ...d, [item.key]: e.target.value }))}
+                      className="w-full text-sm font-semibold text-foreground bg-transparent border-b border-border focus:border-primary focus:outline-none py-1 transition-colors"
+                    />
+                  ) : (
+                    <p className="text-sm font-semibold text-foreground">{user[item.key]}</p>
+                  )}
                 </div>
               </motion.div>
             ))}
           </TabsContent>
 
           <TabsContent value="travel" className="space-y-3">
-            {[
-              { label: "Home Airport", value: mockUser.homeAirport, icon: Plane },
-              { label: "Frequent Flyer", value: mockUser.frequentFlyer, icon: CreditCard },
-              { label: "Passport Expiry", value: mockUser.passportExpiry, icon: Shield },
-              { label: "Baggage Default", value: mockUser.baggageDefault, icon: Globe },
-            ].map((item, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}
+            {travelFields.map((item, i) => (
+              <motion.div key={item.key} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}
                 className="bg-card rounded-xl p-4 border border-border flex items-center gap-4">
-                <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
                   <item.icon className="w-5 h-5 text-primary" />
                 </div>
-                <div>
+                <div className="flex-1">
                   <p className="text-xs text-muted-foreground font-semibold uppercase tracking-wide">{item.label}</p>
-                  <p className="text-sm font-semibold text-foreground">{item.value}</p>
+                  {editing ? (
+                    <input
+                      value={draft[item.key]}
+                      onChange={e => setDraft(d => ({ ...d, [item.key]: e.target.value }))}
+                      className="w-full text-sm font-semibold text-foreground bg-transparent border-b border-border focus:border-primary focus:outline-none py-1 transition-colors"
+                    />
+                  ) : (
+                    <p className="text-sm font-semibold text-foreground">{user[item.key]}</p>
+                  )}
                 </div>
               </motion.div>
             ))}
           </TabsContent>
 
-          <TabsContent value="security" className="space-y-3">
+          <TabsContent value="activity" className="space-y-3">
             {[
               { time: "2:02 PM", action: "Flight search completed", detail: "JFK → LHR" },
               { time: "2:01 PM", action: "Loyalty rate checked", detail: "American Airlines" },
