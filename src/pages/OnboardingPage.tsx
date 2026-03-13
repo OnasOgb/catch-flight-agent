@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Slider } from "@/components/ui/slider";
-import { Globe, Search, ShieldCheck, Plane, ChevronRight, ChevronLeft } from "lucide-react";
+import { Globe, Search, ShieldCheck, Plane, ChevronRight, ChevronLeft, Hand, Handshake, Sparkles } from "lucide-react";
 
 const howItWorksCards = [
   { icon: Globe, title: "We scan everything", desc: "Our AI checks 400+ airlines and travel sites to find you the best deals." },
@@ -11,19 +10,17 @@ const howItWorksCards = [
 ];
 
 const autonomyLevels = [
-  { label: "I decide everything", desc: "We suggest options, you make all the choices.", value: 0 },
-  { label: "Help me decide", desc: "We book within your preferences. You approve exceptions.", value: 50 },
-  { label: "Handle it all", desc: "We take care of everything automatically.", value: 100 },
+  { label: "I decide everything", desc: "We suggest options, you make all the choices.", value: 0, icon: Hand },
+  { label: "Help me decide", desc: "We book within your preferences. You approve exceptions.", value: 50, icon: Handshake },
+  { label: "Handle it all", desc: "We take care of everything automatically.", value: 100, icon: Sparkles },
 ];
 
 const OnboardingPage = () => {
   const [step, setStep] = useState(0);
   const [homeAirport, setHomeAirport] = useState("");
-  const [autonomy, setAutonomy] = useState([50]);
+  const [autonomy, setAutonomy] = useState(50);
 
-  const currentLevel = autonomyLevels.reduce((prev, curr) =>
-    Math.abs(curr.value - autonomy[0]) < Math.abs(prev.value - autonomy[0]) ? curr : prev
-  );
+  const currentLevel = autonomyLevels.find(l => l.value === autonomy) || autonomyLevels[1];
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
@@ -87,13 +84,33 @@ const OnboardingPage = () => {
                   <h2 className="text-2xl font-extrabold text-foreground mb-2">How much help do you want?</h2>
                   <p className="text-muted-foreground">You can change this anytime</p>
                 </div>
-                <div className="bg-card rounded-2xl p-6 border border-border shadow-sm space-y-6">
-                  <Slider value={autonomy} onValueChange={setAutonomy} min={0} max={100} step={50} className="w-full" />
-                  <motion.div key={currentLevel.label} initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-                    className="text-center p-6 rounded-xl bg-primary/5">
-                    <h3 className="text-xl font-extrabold text-primary mb-2">{currentLevel.label}</h3>
-                    <p className="text-sm text-muted-foreground">{currentLevel.desc}</p>
-                  </motion.div>
+                <div className="space-y-3">
+                  {autonomyLevels.map((level, i) => (
+                    <motion.button
+                      key={level.value}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.1 + i * 0.08 }}
+                      onClick={() => setAutonomy(level.value)}
+                      className={`w-full text-left rounded-2xl p-5 border-2 transition-all flex items-start gap-4 ${
+                        autonomy === level.value
+                          ? "border-primary bg-primary/5 shadow-md"
+                          : "border-border bg-card hover:border-primary/30"
+                      }`}
+                    >
+                      <div className={`w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 ${
+                        autonomy === level.value ? "bg-primary/15" : "bg-secondary"
+                      }`}>
+                        <level.icon className={`w-6 h-6 ${autonomy === level.value ? "text-primary" : "text-muted-foreground"}`} />
+                      </div>
+                      <div>
+                        <h3 className={`font-bold mb-1 ${autonomy === level.value ? "text-primary" : "text-foreground"}`}>
+                          {level.label}
+                        </h3>
+                        <p className="text-sm text-muted-foreground">{level.desc}</p>
+                      </div>
+                    </motion.button>
+                  ))}
                 </div>
               </motion.div>
             )}
