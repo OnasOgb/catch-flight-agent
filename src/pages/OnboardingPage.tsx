@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Globe, Search, ShieldCheck, Plane, ChevronRight, ChevronLeft, Hand, Handshake, Sparkles } from "lucide-react";
+import { Globe, Search, ShieldCheck, Plane, ChevronRight, ChevronLeft, Hand, Handshake, Sparkles, User, MapPin, Phone, Flag, Camera } from "lucide-react";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 const howItWorksCards = [
   { icon: Globe, title: "We scan everything", desc: "Our AI checks 400+ airlines and travel sites to find you the best deals." },
@@ -15,15 +16,34 @@ const autonomyLevels = [
   { label: "Handle it all", desc: "We take care of everything automatically.", value: 100, icon: Sparkles },
 ];
 
+const profileFields = [
+  { key: "name", label: "Full Name", placeholder: "Alex Johnson", icon: User },
+  { key: "phone", label: "Phone", placeholder: "+1 (555) 123-4567", icon: Phone },
+  { key: "nationality", label: "Nationality", placeholder: "United States", icon: Flag },
+  { key: "location", label: "Location", placeholder: "New York, NY", icon: MapPin },
+  { key: "homeAirport", label: "Home Airport", placeholder: "e.g. JFK, LAX, LHR", icon: Plane },
+];
+
 const OnboardingPage = () => {
   const [step, setStep] = useState(0);
-  const [homeAirport, setHomeAirport] = useState("");
   const [autonomy, setAutonomy] = useState(50);
+  const [profile, setProfile] = useState<Record<string, string>>({
+    name: "", phone: "", nationality: "", location: "", homeAirport: "",
+  });
+  const [avatarPreview, setAvatarPreview] = useState("");
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const currentLevel = autonomyLevels.find(l => l.value === autonomy) || autonomyLevels[1];
+  const handleAvatarChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      setAvatarPreview(URL.createObjectURL(file));
+    }
+  };
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
+      <input ref={fileInputRef} type="file" accept="image/*" className="hidden" onChange={handleAvatarChange} />
+
       {/* Progress */}
       <div className="px-6 pt-8 pb-4">
         <div className="max-w-lg mx-auto flex gap-2">
@@ -61,19 +81,45 @@ const OnboardingPage = () => {
             )}
 
             {step === 1 && (
-              <motion.div key="s1" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} className="space-y-8">
+              <motion.div key="s1" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} className="space-y-6">
                 <div className="text-center">
-                  <h2 className="text-2xl font-extrabold text-foreground mb-2">Where do you fly from?</h2>
-                  <p className="text-muted-foreground">Tell us your home airport so we can find the best routes</p>
+                  <h2 className="text-2xl font-extrabold text-foreground mb-2">Tell us about yourself</h2>
+                  <p className="text-muted-foreground">We'll use this to personalize your experience</p>
                 </div>
+
+                {/* Avatar */}
+                <div className="flex justify-center">
+                  <button onClick={() => fileInputRef.current?.click()} className="relative group">
+                    <Avatar className="w-20 h-20">
+                      <AvatarImage src={avatarPreview} />
+                      <AvatarFallback className="bg-primary/10 text-primary text-2xl font-bold">
+                        {profile.name ? profile.name.split(" ").map(n => n[0]).join("") : <User className="w-8 h-8" />}
+                      </AvatarFallback>
+                    </Avatar>
+                    <div className="absolute inset-0 rounded-full bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                      <Camera className="w-6 h-6 text-white" />
+                    </div>
+                  </button>
+                </div>
+
+                {/* Fields */}
                 <div className="bg-card rounded-2xl p-6 border border-border shadow-sm space-y-4">
-                  <label className="text-sm font-semibold text-foreground">Home Airport</label>
-                  <input
-                    value={homeAirport}
-                    onChange={(e) => setHomeAirport(e.target.value)}
-                    placeholder="e.g. JFK, LAX, LHR"
-                    className="w-full h-14 px-5 rounded-xl bg-secondary border border-border text-foreground placeholder:text-muted-foreground/50 text-base focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all"
-                  />
+                  {profileFields.map((field, i) => (
+                    <motion.div key={field.key} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}>
+                      <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-1 block">{field.label}</label>
+                      <div className="flex items-center gap-3">
+                        <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                          <field.icon className="w-4 h-4 text-primary" />
+                        </div>
+                        <input
+                          value={profile[field.key]}
+                          onChange={(e) => setProfile(p => ({ ...p, [field.key]: e.target.value }))}
+                          placeholder={field.placeholder}
+                          className="flex-1 h-11 px-4 rounded-xl bg-secondary border border-border text-foreground placeholder:text-muted-foreground/50 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all"
+                        />
+                      </div>
+                    </motion.div>
+                  ))}
                 </div>
               </motion.div>
             )}

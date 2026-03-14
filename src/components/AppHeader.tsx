@@ -1,12 +1,5 @@
 import { Plane, LogOut, Home, User, Info } from "lucide-react";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-
-const mockUser = {
-  name: "Alex Johnson",
-  email: "alex@example.com",
-  avatar: "",
-};
 
 interface AppHeaderProps {
   activePage?: string;
