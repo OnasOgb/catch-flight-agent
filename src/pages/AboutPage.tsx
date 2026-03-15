@@ -10,7 +10,7 @@ const AboutPage = () => (
 
     <div className="max-w-2xl mx-auto px-6 py-10">
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-        <h1 className="text-2xl font-extrabold text-foreground mb-1">About Catch Flights</h1>
+        <h1 className="text-2xl font-extrabold text-foreground mb-1">About Catch a Flight</h1>
         <p className="text-muted-foreground mb-8">Your AI-powered travel assistant</p>
       </motion.div>
 
@@ -31,7 +31,7 @@ const AboutPage = () => (
           <div className="bg-card rounded-2xl p-8 border border-border shadow-sm space-y-6">
             <h2 className="text-xl font-bold text-foreground">Travel should be effortless</h2>
             <p className="text-muted-foreground leading-relaxed">
-              We built Catch Flights so you never have to stress about travel again. Our AI finds the best flights, handles bookings, and manages disruptions — all so you can focus on the journey, not the logistics.
+              We built Catch a Flight so you never have to stress about travel again. Our AI finds the best flights, handles bookings, and manages disruptions — all so you can focus on the journey, not the logistics.
             </p>
             <div className="grid sm:grid-cols-3 gap-4">
               {[
@@ -52,7 +52,7 @@ const AboutPage = () => (
           <div className="bg-card rounded-2xl p-8 border border-border shadow-sm">
             <Accordion type="single" collapsible className="space-y-2">
               {[
-                { title: "How booking works", content: "When you set your preferences to 'Help me decide' or 'Handle it all,' you're giving Catch Flights permission to book flights on your behalf within your budget and preferences. You can change this at any time." },
+                { title: "How booking works", content: "When you set your preferences to 'Help me decide' or 'Handle it all,' you're giving Catch a Flight permission to book flights on your behalf within your budget and preferences. You can change this at any time." },
                 { title: "Accuracy & verification", content: "Our AI is highly accurate, but please always review the booking summary before confirming. Details like baggage allowance and visa requirements should be verified." },
                 { title: "Refunds & compensation", content: "We automatically file compensation claims for qualifying delays under EU261. Refund policies follow the airline's terms and conditions." },
               ].map((item, i) => (

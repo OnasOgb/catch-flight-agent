@@ -52,7 +52,7 @@ const AuthPage = () => {
               <Plane className="w-7 h-7 text-primary" />
             </div>
           </div>
-          <h1 className="text-3xl font-extrabold text-foreground">Catch Flights</h1>
+          <h1 className="text-3xl font-extrabold text-foreground">Catch a Flight</h1>
           <p className="text-muted-foreground mt-1">Your AI travel assistant</p>
         </div>
 

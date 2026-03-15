@@ -46,7 +46,7 @@ const AppHeader = ({ activePage }: AppHeaderProps) => {
         <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center">
           <Plane className="w-5 h-5 text-primary" />
         </div>
-        <span className="font-extrabold text-lg text-foreground">Catch Flights</span>
+        <span className="font-extrabold text-lg text-foreground">Catch a Flight</span>
       </a>
 
       {/* Desktop nav */}
@@ -71,7 +71,7 @@ const AppHeader = ({ activePage }: AppHeaderProps) => {
           <div className="flex flex-col h-full">
             <div className="flex items-center gap-2 px-4 py-4 border-b border-border">
               <Plane className="w-5 h-5 text-primary" />
-              <span className="font-extrabold text-lg text-foreground">Catch Flights</span>
+              <span className="font-extrabold text-lg text-foreground">Catch a Flight</span>
             </div>
             <nav className="flex flex-col gap-1 p-3 flex-1">
               <NavLinks mobile />
