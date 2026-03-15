@@ -52,7 +52,7 @@ const AboutPage = () => (
           <div className="bg-card rounded-2xl p-8 border border-border shadow-sm">
             <Accordion type="single" collapsible className="space-y-2">
               {[
-                { title: "How booking works", content: "When you set your preferences to 'Help me decide' or 'Handle it all,' you're giving Catch Flights permission to book flights on your behalf within your budget and preferences. You can change this at any time." },
+                { title: "How booking works", content: "When you set your preferences to 'Help me decide' or 'Handle it all,' you're giving Catch a Flight permission to book flights on your behalf within your budget and preferences. You can change this at any time." },
                 { title: "Accuracy & verification", content: "Our AI is highly accurate, but please always review the booking summary before confirming. Details like baggage allowance and visa requirements should be verified." },
                 { title: "Refunds & compensation", content: "We automatically file compensation claims for qualifying delays under EU261. Refund policies follow the airline's terms and conditions." },
               ].map((item, i) => (

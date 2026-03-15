@@ -60,7 +60,7 @@ const OnboardingPage = () => {
             {step === 0 && (
               <motion.div key="s0" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} className="space-y-8">
                 <div className="text-center">
-                  <h2 className="text-2xl font-extrabold text-foreground mb-2">How Catch Flights works</h2>
+                  <h2 className="text-2xl font-extrabold text-foreground mb-2">How Catch a Flight works</h2>
                   <p className="text-muted-foreground">Here's what your AI travel assistant does for you</p>
                 </div>
                 <div className="space-y-4">
