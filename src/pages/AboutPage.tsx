@@ -10,7 +10,7 @@ const AboutPage = () => (
 
     <div className="max-w-2xl mx-auto px-6 py-10">
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-        <h1 className="text-2xl font-extrabold text-foreground mb-1">About Catch Flights</h1>
+        <h1 className="text-2xl font-extrabold text-foreground mb-1">About Catch a Flight</h1>
         <p className="text-muted-foreground mb-8">Your AI-powered travel assistant</p>
       </motion.div>
 
