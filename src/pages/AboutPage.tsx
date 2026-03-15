@@ -31,7 +31,7 @@ const AboutPage = () => (
           <div className="bg-card rounded-2xl p-8 border border-border shadow-sm space-y-6">
             <h2 className="text-xl font-bold text-foreground">Travel should be effortless</h2>
             <p className="text-muted-foreground leading-relaxed">
-              We built Catch Flights so you never have to stress about travel again. Our AI finds the best flights, handles bookings, and manages disruptions — all so you can focus on the journey, not the logistics.
+              We built Catch a Flight so you never have to stress about travel again. Our AI finds the best flights, handles bookings, and manages disruptions — all so you can focus on the journey, not the logistics.
             </p>
             <div className="grid sm:grid-cols-3 gap-4">
               {[
