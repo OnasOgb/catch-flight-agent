@@ -63,18 +63,19 @@ const ProfilePage = () => {
 
   const personalFields = [
     { key: "name" as const, label: "Full Name", icon: User },
-    { key: "email" as const, label: "Email", icon: Mail },
+    { key: "email" as const, label: "Work Email", icon: Mail },
     { key: "phone" as const, label: "Phone", icon: Phone },
-    { key: "nationality" as const, label: "Nationality", icon: Flag },
+    { key: "role" as const, label: "Role", icon: Briefcase },
     { key: "location" as const, label: "Location", icon: MapPin },
     { key: "language" as const, label: "Language", icon: Globe },
   ];
 
   const travelFields = [
-    { key: "homeAirport" as const, label: "Home Airport", icon: Plane },
-    { key: "frequentFlyer" as const, label: "Frequent Flyer", icon: CreditCard },
-    { key: "passportExpiry" as const, label: "Passport Expiry", icon: Shield },
-    { key: "baggageDefault" as const, label: "Baggage Default", icon: Globe },
+    { key: "agencyName" as const, label: "Agency Name", icon: Building2 },
+    { key: "website" as const, label: "Website", icon: Globe },
+    { key: "teamSize" as const, label: "Team Size", icon: Users },
+    { key: "markets" as const, label: "Primary Markets", icon: Plane },
+    { key: "autonomy" as const, label: "Default AI Autonomy", icon: Shield },
   ];
 
   const displayAvatar = editing ? avatarPreview : user.avatar;
