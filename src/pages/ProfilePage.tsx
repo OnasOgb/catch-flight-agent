@@ -189,10 +189,11 @@ const ProfilePage = () => {
 
           <TabsContent value="activity" className="space-y-3">
             {[
-              { time: "2:02 PM", action: "Flight search completed", detail: "JFK → LHR" },
-              { time: "2:01 PM", action: "Loyalty rate checked", detail: "American Airlines" },
-              { time: "1:45 PM", action: "Compensation claim filed", detail: "EU261 — AF 007" },
-              { time: "1:30 PM", action: "Signed in", detail: "Google OAuth" },
+              { time: "2:02 PM", action: "AI booking approved", detail: "Customer: J. Patel — LHR → JFK · $612" },
+              { time: "1:48 PM", action: "Took over conversation", detail: "Complex multi-city itinerary" },
+              { time: "1:30 PM", action: "Autonomy rule updated", detail: "Auto-book under $800 enabled" },
+              { time: "1:12 PM", action: "Compensation claim filed", detail: "EU261 — AF 007 on behalf of customer" },
+              { time: "12:50 PM", action: "Signed in", detail: "Google SSO" },
             ].map((entry, i) => (
               <motion.div key={i} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: i * 0.05 }}
                 className="flex items-center gap-4 p-4 bg-card rounded-xl border border-border">
