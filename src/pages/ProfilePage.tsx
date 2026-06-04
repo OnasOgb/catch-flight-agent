@@ -2,23 +2,24 @@ import { useState, useRef } from "react";
 import { motion } from "framer-motion";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
-import { User, MapPin, Globe, Plane, CreditCard, Shield, Clock, Flag, Phone, Mail, Pencil, Camera, Check, X } from "lucide-react";
+import { User, MapPin, Globe, Plane, Building2, Shield, Clock, Briefcase, Phone, Mail, Pencil, Camera, Check, X, Users } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import AppHeader from "@/components/AppHeader";
 import { useToast } from "@/hooks/use-toast";
 
 const defaultUser = {
   name: "Alex Johnson",
-  email: "alex@example.com",
+  email: "alex@sunrisetravel.com",
   avatar: "",
-  nationality: "United States",
-  location: "New York, NY",
-  homeAirport: "JFK",
+  role: "Operations Lead",
   phone: "+1 (555) 123-4567",
+  location: "New York, NY",
   language: "English",
-  frequentFlyer: "AA-••••••789",
-  passportExpiry: "Dec 2031",
-  baggageDefault: "1x Checked Bag (23kg)",
+  agencyName: "Sunrise Travel",
+  website: "sunrisetravel.com",
+  teamSize: "12 agents",
+  markets: "US, EU, LatAm",
+  autonomy: "Book within rules",
 };
 
 const ProfilePage = () => {
