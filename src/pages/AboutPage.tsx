@@ -75,9 +75,9 @@ const AboutPage = () => (
               <Shield className="w-5 h-5 text-primary" /> Your data is safe
             </h2>
             {[
-              { title: "We never sell your data", desc: "Your travel information stays private and is never shared with advertisers." },
-              { title: "Encrypted & secure", desc: "All personal data and payment information is encrypted using industry-standard security." },
-              { title: "You're in control", desc: "You can delete your account and all associated data at any time." },
+              { title: "Your customers' data stays yours", desc: "Catch a Flight processes data on the agency's behalf. We never sell it, share it with OTAs, or use it to train external models." },
+              { title: "Encrypted & SOC2-aligned", desc: "Customer PII and payment details are encrypted in transit and at rest using industry-standard security." },
+              { title: "You're in control", desc: "Full export and deletion of agency and customer data on request. Granular role-based access for your team." },
             ].map((item, i) => (
               <div key={i} className="p-4 bg-secondary/50 rounded-xl">
                 <h3 className="text-sm font-bold text-foreground mb-1">{item.title}</h3>
