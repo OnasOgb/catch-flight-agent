@@ -11,7 +11,7 @@ const AboutPage = () => (
     <div className="max-w-2xl mx-auto px-6 py-10">
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
         <h1 className="text-2xl font-extrabold text-foreground mb-1">About Catch a Flight</h1>
-        <p className="text-muted-foreground mb-8">Your AI-powered travel assistant</p>
+        <p className="text-muted-foreground mb-8">White-label AI for travel agencies</p>
       </motion.div>
 
       <Tabs defaultValue="mission" className="space-y-6">
@@ -29,9 +29,9 @@ const AboutPage = () => (
 
         <TabsContent value="mission">
           <div className="bg-card rounded-2xl p-8 border border-border shadow-sm space-y-6">
-            <h2 className="text-xl font-bold text-foreground">Travel should be effortless</h2>
+            <h2 className="text-xl font-bold text-foreground">Putting agencies back on the front foot</h2>
             <p className="text-muted-foreground leading-relaxed">
-              We built Catch a Flight so you never have to stress about travel again. Our AI finds the best flights, handles bookings, and manages disruptions — all so you can focus on the journey, not the logistics.
+              We built Catch a Flight so traditional travel agencies can match the speed and scale of the biggest OTAs — without losing the trust, expertise, and human accountability that make them irreplaceable. Your brand. Your customers. Our AI engine running quietly underneath.
             </p>
             <div className="grid sm:grid-cols-3 gap-4">
               {[
@@ -52,9 +52,9 @@ const AboutPage = () => (
           <div className="bg-card rounded-2xl p-8 border border-border shadow-sm">
             <Accordion type="single" collapsible className="space-y-2">
               {[
-                { title: "How booking works", content: "When you set your preferences to 'Help me decide' or 'Handle it all,' you're giving Catch a Flight permission to book flights on your behalf within your budget and preferences. You can change this at any time." },
-                { title: "Accuracy & verification", content: "Our AI is highly accurate, but please always review the booking summary before confirming. Details like baggage allowance and visa requirements should be verified." },
-                { title: "Refunds & compensation", content: "We automatically file compensation claims for qualifying delays under EU261. Refund policies follow the airline's terms and conditions." },
+                { title: "How AI booking works", content: "When you set autonomy to 'Book within rules' or 'Full autopilot', the AI books on behalf of your customers within the policies you define. Your team can override or take over any conversation at any time." },
+                { title: "Accuracy & oversight", content: "All AI actions are logged and auditable. Supervisors should review flagged exceptions; baggage, fare class, and visa requirements remain the agency's responsibility to verify." },
+                { title: "Refunds & compensation", content: "Catch a Flight automatically files EU261 and similar compensation claims on the agency's behalf. Refund policies follow each airline's terms — the agency remains the booking party of record." },
               ].map((item, i) => (
                 <AccordionItem key={i} value={`item-${i}`} className="border border-border rounded-xl px-4">
                   <AccordionTrigger className="text-sm font-semibold text-foreground hover:no-underline">
@@ -75,9 +75,9 @@ const AboutPage = () => (
               <Shield className="w-5 h-5 text-primary" /> Your data is safe
             </h2>
             {[
-              { title: "We never sell your data", desc: "Your travel information stays private and is never shared with advertisers." },
-              { title: "Encrypted & secure", desc: "All personal data and payment information is encrypted using industry-standard security." },
-              { title: "You're in control", desc: "You can delete your account and all associated data at any time." },
+              { title: "Your customers' data stays yours", desc: "Catch a Flight processes data on the agency's behalf. We never sell it, share it with OTAs, or use it to train external models." },
+              { title: "Encrypted & SOC2-aligned", desc: "Customer PII and payment details are encrypted in transit and at rest using industry-standard security." },
+              { title: "You're in control", desc: "Full export and deletion of agency and customer data on request. Granular role-based access for your team." },
             ].map((item, i) => (
               <div key={i} className="p-4 bg-secondary/50 rounded-xl">
                 <h3 className="text-sm font-bold text-foreground mb-1">{item.title}</h3>

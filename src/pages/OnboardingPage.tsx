@@ -1,43 +1,42 @@
 import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Globe, Search, ShieldCheck, Plane, ChevronRight, ChevronLeft, Hand, Handshake, Sparkles, User, MapPin, Phone, Flag, Camera } from "lucide-react";
+import { Palette, Database, Bot, Plane, ChevronRight, ChevronLeft, Hand, Handshake, Sparkles, Building2, User, Globe, Briefcase, Users, Camera } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 const howItWorksCards = [
-  { icon: Globe, title: "We scan everything", desc: "Our AI checks 400+ airlines and travel sites to find you the best deals." },
-  { icon: Search, title: "We catch the best price", desc: "When a great deal appears, we lock it in for you instantly." },
-  { icon: ShieldCheck, title: "We handle problems", desc: "Flight cancelled? We rebook you and file for compensation automatically." },
+  { icon: Palette, title: "Brand it as yours", desc: "Your logo, colors, domain, and tone — applied across every customer touchpoint." },
+  { icon: Database, title: "Connect your inventory", desc: "We plug into 400+ sources plus any GDS or supplier feeds you already use." },
+  { icon: Bot, title: "Launch your AI fleet", desc: "Supervise hundreds of concurrent customer conversations from a single console." },
 ];
 
 const autonomyLevels = [
-  { label: "I decide everything", desc: "We suggest options, you make all the choices.", value: 0, icon: Hand },
-  { label: "Help me decide", desc: "We book within your preferences. You approve exceptions.", value: 50, icon: Handshake },
-  { label: "Handle it all", desc: "We take care of everything automatically.", value: 100, icon: Sparkles },
+  { label: "Suggest only", desc: "AI surfaces options; your agents close every booking.", value: 0, icon: Hand },
+  { label: "Book within rules", desc: "AI books inside agency policy; humans approve exceptions.", value: 50, icon: Handshake },
+  { label: "Full autopilot", desc: "AI books, rebooks, and files claims end-to-end.", value: 100, icon: Sparkles },
 ];
 
 const profileFields = [
-  { key: "name", label: "Full Name", placeholder: "Alex Johnson", icon: User },
-  { key: "phone", label: "Phone", placeholder: "+1 (555) 123-4567", icon: Phone },
-  { key: "nationality", label: "Nationality", placeholder: "United States", icon: Flag },
-  { key: "location", label: "Location", placeholder: "New York, NY", icon: MapPin },
-  { key: "homeAirport", label: "Home Airport", placeholder: "e.g. JFK, LAX, LHR", icon: Plane },
+  { key: "agencyName", label: "Agency Name", placeholder: "Sunrise Travel", icon: Building2 },
+  { key: "name", label: "Your Name", placeholder: "Alex Johnson", icon: User },
+  { key: "role", label: "Your Role", placeholder: "Operations Lead", icon: Briefcase },
+  { key: "website", label: "Agency Website", placeholder: "sunrisetravel.com", icon: Globe },
+  { key: "teamSize", label: "Team Size", placeholder: "e.g. 12 agents", icon: Users },
+  { key: "markets", label: "Primary Markets", placeholder: "e.g. US, EU, LatAm", icon: Plane },
 ];
 
 const OnboardingPage = () => {
   const [step, setStep] = useState(0);
   const [autonomy, setAutonomy] = useState(50);
   const [profile, setProfile] = useState<Record<string, string>>({
-    name: "", phone: "", nationality: "", location: "", homeAirport: "",
+    agencyName: "", name: "", role: "", website: "", teamSize: "", markets: "",
   });
   const [avatarPreview, setAvatarPreview] = useState("");
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleAvatarChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (file) {
-      setAvatarPreview(URL.createObjectURL(file));
-    }
+    if (file) setAvatarPreview(URL.createObjectURL(file));
   };
 
   return (
@@ -60,8 +59,8 @@ const OnboardingPage = () => {
             {step === 0 && (
               <motion.div key="s0" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} className="space-y-8">
                 <div className="text-center">
-                  <h2 className="text-2xl font-extrabold text-foreground mb-2">How Catch a Flight works</h2>
-                  <p className="text-muted-foreground">Here's what your AI travel assistant does for you</p>
+                  <h2 className="text-2xl font-extrabold text-foreground mb-2">How Catch a Flight works for your agency</h2>
+                  <p className="text-muted-foreground">Three steps to a white-labeled AI fleet</p>
                 </div>
                 <div className="space-y-4">
                   {howItWorksCards.map((card, i) => (
@@ -83,23 +82,24 @@ const OnboardingPage = () => {
             {step === 1 && (
               <motion.div key="s1" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} className="space-y-6">
                 <div className="text-center">
-                  <h2 className="text-2xl font-extrabold text-foreground mb-2">Tell us about yourself</h2>
-                  <p className="text-muted-foreground">We'll use this to personalize your experience</p>
+                  <h2 className="text-2xl font-extrabold text-foreground mb-2">Set up your agency</h2>
+                  <p className="text-muted-foreground">We'll use this to brand and configure your console</p>
                 </div>
 
-                {/* Avatar */}
-                <div className="flex justify-center">
+                {/* Logo / Avatar */}
+                <div className="flex flex-col items-center gap-2">
                   <button onClick={() => fileInputRef.current?.click()} className="relative group">
                     <Avatar className="w-20 h-20">
                       <AvatarImage src={avatarPreview} />
                       <AvatarFallback className="bg-primary/10 text-primary text-2xl font-bold">
-                        {profile.name ? profile.name.split(" ").map(n => n[0]).join("") : <User className="w-8 h-8" />}
+                        {profile.agencyName ? profile.agencyName.split(" ").map(n => n[0]).join("").slice(0, 2) : <Building2 className="w-8 h-8" />}
                       </AvatarFallback>
                     </Avatar>
                     <div className="absolute inset-0 rounded-full bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                       <Camera className="w-6 h-6 text-white" />
                     </div>
                   </button>
+                  <p className="text-xs text-muted-foreground">Upload your agency logo</p>
                 </div>
 
                 {/* Fields */}
@@ -127,8 +127,8 @@ const OnboardingPage = () => {
             {step === 2 && (
               <motion.div key="s2" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} className="space-y-8">
                 <div className="text-center">
-                  <h2 className="text-2xl font-extrabold text-foreground mb-2">How much help do you want?</h2>
-                  <p className="text-muted-foreground">You can change this anytime</p>
+                  <h2 className="text-2xl font-extrabold text-foreground mb-2">Set your AI autonomy default</h2>
+                  <p className="text-muted-foreground">How much should the AI do without a human in the loop? You can change this anytime per agent.</p>
                 </div>
                 <div className="space-y-3">
                   {autonomyLevels.map((level, i) => (
@@ -176,7 +176,7 @@ const OnboardingPage = () => {
             </Button>
           ) : (
             <Button onClick={() => { window.location.href = "/dashboard"; }} className="gap-2">
-              Get Started <Plane className="w-5 h-5" />
+              Launch Console <Plane className="w-5 h-5" />
             </Button>
           )}
         </div>

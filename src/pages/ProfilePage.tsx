@@ -2,23 +2,24 @@ import { useState, useRef } from "react";
 import { motion } from "framer-motion";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
-import { User, MapPin, Globe, Plane, CreditCard, Shield, Clock, Flag, Phone, Mail, Pencil, Camera, Check, X } from "lucide-react";
+import { User, MapPin, Globe, Plane, Building2, Shield, Clock, Briefcase, Phone, Mail, Pencil, Camera, Check, X, Users } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import AppHeader from "@/components/AppHeader";
 import { useToast } from "@/hooks/use-toast";
 
 const defaultUser = {
   name: "Alex Johnson",
-  email: "alex@example.com",
+  email: "alex@sunrisetravel.com",
   avatar: "",
-  nationality: "United States",
-  location: "New York, NY",
-  homeAirport: "JFK",
+  role: "Operations Lead",
   phone: "+1 (555) 123-4567",
+  location: "New York, NY",
   language: "English",
-  frequentFlyer: "AA-••••••789",
-  passportExpiry: "Dec 2031",
-  baggageDefault: "1x Checked Bag (23kg)",
+  agencyName: "Sunrise Travel",
+  website: "sunrisetravel.com",
+  teamSize: "12 agents",
+  markets: "US, EU, LatAm",
+  autonomy: "Book within rules",
 };
 
 const ProfilePage = () => {
@@ -62,18 +63,19 @@ const ProfilePage = () => {
 
   const personalFields = [
     { key: "name" as const, label: "Full Name", icon: User },
-    { key: "email" as const, label: "Email", icon: Mail },
+    { key: "email" as const, label: "Work Email", icon: Mail },
     { key: "phone" as const, label: "Phone", icon: Phone },
-    { key: "nationality" as const, label: "Nationality", icon: Flag },
+    { key: "role" as const, label: "Role", icon: Briefcase },
     { key: "location" as const, label: "Location", icon: MapPin },
     { key: "language" as const, label: "Language", icon: Globe },
   ];
 
   const travelFields = [
-    { key: "homeAirport" as const, label: "Home Airport", icon: Plane },
-    { key: "frequentFlyer" as const, label: "Frequent Flyer", icon: CreditCard },
-    { key: "passportExpiry" as const, label: "Passport Expiry", icon: Shield },
-    { key: "baggageDefault" as const, label: "Baggage Default", icon: Globe },
+    { key: "agencyName" as const, label: "Agency Name", icon: Building2 },
+    { key: "website" as const, label: "Website", icon: Globe },
+    { key: "teamSize" as const, label: "Team Size", icon: Users },
+    { key: "markets" as const, label: "Primary Markets", icon: Plane },
+    { key: "autonomy" as const, label: "Default AI Autonomy", icon: Shield },
   ];
 
   const displayAvatar = editing ? avatarPreview : user.avatar;
@@ -132,7 +134,7 @@ const ProfilePage = () => {
               <User className="w-4 h-4 mr-2" /> Personal Info
             </TabsTrigger>
             <TabsTrigger value="travel" className="text-sm font-semibold px-5">
-              <Plane className="w-4 h-4 mr-2" /> Travel Details
+              <Building2 className="w-4 h-4 mr-2" /> Agency
             </TabsTrigger>
             <TabsTrigger value="activity" className="text-sm font-semibold px-5">
               <Shield className="w-4 h-4 mr-2" /> Activity
@@ -187,10 +189,11 @@ const ProfilePage = () => {
 
           <TabsContent value="activity" className="space-y-3">
             {[
-              { time: "2:02 PM", action: "Flight search completed", detail: "JFK → LHR" },
-              { time: "2:01 PM", action: "Loyalty rate checked", detail: "American Airlines" },
-              { time: "1:45 PM", action: "Compensation claim filed", detail: "EU261 — AF 007" },
-              { time: "1:30 PM", action: "Signed in", detail: "Google OAuth" },
+              { time: "2:02 PM", action: "AI booking approved", detail: "Customer: J. Patel — LHR → JFK · $612" },
+              { time: "1:48 PM", action: "Took over conversation", detail: "Complex multi-city itinerary" },
+              { time: "1:30 PM", action: "Autonomy rule updated", detail: "Auto-book under $800 enabled" },
+              { time: "1:12 PM", action: "Compensation claim filed", detail: "EU261 — AF 007 on behalf of customer" },
+              { time: "12:50 PM", action: "Signed in", detail: "Google SSO" },
             ].map((entry, i) => (
               <motion.div key={i} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: i * 0.05 }}
                 className="flex items-center gap-4 p-4 bg-card rounded-xl border border-border">
