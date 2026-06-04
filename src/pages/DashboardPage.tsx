@@ -31,10 +31,25 @@ const DashboardPage = () => {
     <div className="h-screen flex flex-col bg-background">
       <AppHeader activePage="dashboard" />
 
+      {/* Supervisor stats strip */}
+      <div className="hidden md:flex items-center gap-6 px-6 py-3 border-b border-border bg-secondary/30 text-sm">
+        <div className="flex items-center gap-2"><Bot className="w-4 h-4 text-primary" /><span className="font-semibold text-foreground">14</span><span className="text-muted-foreground">active AI chats</span></div>
+        <div className="flex items-center gap-2"><Users className="w-4 h-4 text-primary" /><span className="font-semibold text-foreground">3</span><span className="text-muted-foreground">awaiting human</span></div>
+        <div className="flex items-center gap-2"><Activity className="w-4 h-4 text-success" /><span className="font-semibold text-foreground">2.4s</span><span className="text-muted-foreground">avg response</span></div>
+        <div className="ml-auto text-xs text-muted-foreground">Supervising as <span className="font-semibold text-foreground">Sunrise Travel</span> · Autopilot mode</div>
+      </div>
+
       <div className="flex-1 flex overflow-hidden">
-        {/* Left: Chat */}
-        <div className="w-full md:w-[380px] flex-shrink-0 border-r border-border">
-          <PilotChat onSearchComplete={handleSearchComplete} />
+        {/* Left: Live customer conversation */}
+        <div className="w-full md:w-[380px] flex-shrink-0 border-r border-border flex flex-col">
+          <div className="px-4 py-2 bg-primary/5 border-b border-border flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-success animate-pulse" />
+            <span className="text-xs font-semibold text-foreground">Live customer conversation</span>
+            <span className="text-xs text-muted-foreground ml-auto">AI handling</span>
+          </div>
+          <div className="flex-1 overflow-hidden">
+            <PilotChat onSearchComplete={handleSearchComplete} />
+          </div>
         </div>
 
         {/* Right: Content */}
@@ -43,10 +58,10 @@ const DashboardPage = () => {
             <div className="border-b border-border px-6 pt-4">
               <TabsList className="bg-secondary/50 h-11">
                 <TabsTrigger value="flights" className="text-sm font-semibold px-5">
-                  <Search className="w-4 h-4 mr-2" /> Find Flights
+                  <Search className="w-4 h-4 mr-2" /> Options surfaced
                 </TabsTrigger>
                 <TabsTrigger value="trips" className="text-sm font-semibold px-5">
-                  <Plane className="w-4 h-4 mr-2" /> My Trips
+                  <Plane className="w-4 h-4 mr-2" /> Booked trips
                 </TabsTrigger>
               </TabsList>
             </div>
