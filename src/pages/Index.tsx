@@ -1,5 +1,5 @@
-import AuthPage from "./AuthPage";
+import LandingPage from "./LandingPage";
 
-const Index = () => <AuthPage />;
+const Index = () => <LandingPage />;
 
 export default Index;
