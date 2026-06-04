@@ -77,9 +77,9 @@ const DashboardPage = () => {
                     <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-4">
                       <Plane className="w-8 h-8 text-primary" />
                     </div>
-                    <h2 className="text-xl font-bold text-foreground mb-2">Where to next?</h2>
+                    <h2 className="text-xl font-bold text-foreground mb-2">No active search</h2>
                     <p className="text-muted-foreground max-w-sm">
-                      Chat with your travel assistant to get started. Answer a few quick questions and I'll find the best flights for you.
+                      Watch your AI agent gather requirements from the customer on the left. Options it surfaces will appear here for you to supervise, override, or close.
                     </p>
                   </motion.div>
                 ) : (
