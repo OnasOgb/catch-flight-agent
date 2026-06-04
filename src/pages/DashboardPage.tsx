@@ -2,7 +2,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
-import { Plane, Search, AlertTriangle, Clock, Star, MapPin } from "lucide-react";
+import { Plane, Search, AlertTriangle, Clock, Star, MapPin, Bot, Users, Activity } from "lucide-react";
 import AppHeader from "@/components/AppHeader";
 import PilotChat from "@/components/PilotChat";
 import PreFlightModal from "@/components/PreFlightModal";
