@@ -53,7 +53,7 @@ const AuthPage = () => {
             </div>
           </div>
           <h1 className="text-3xl font-extrabold text-foreground">Catch a Flight</h1>
-          <p className="text-muted-foreground mt-1">Your AI travel assistant</p>
+          <p className="text-muted-foreground mt-1">Agency operator console</p>
         </div>
 
         {/* Auth card */}
@@ -62,8 +62,8 @@ const AuthPage = () => {
             {!otpSent ? (
               <motion.div key="email" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="space-y-5">
                 <div>
-                  <h2 className="text-xl font-bold text-foreground mb-1">Welcome!</h2>
-                  <p className="text-muted-foreground text-sm">Sign in to get started</p>
+                  <h2 className="text-xl font-bold text-foreground mb-1">Welcome back</h2>
+                  <p className="text-muted-foreground text-sm">Sign in to supervise your AI fleet</p>
                 </div>
 
                 {/* Google Sign-In */}
