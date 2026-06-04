@@ -29,9 +29,9 @@ const AboutPage = () => (
 
         <TabsContent value="mission">
           <div className="bg-card rounded-2xl p-8 border border-border shadow-sm space-y-6">
-            <h2 className="text-xl font-bold text-foreground">Travel should be effortless</h2>
+            <h2 className="text-xl font-bold text-foreground">Putting agencies back on the front foot</h2>
             <p className="text-muted-foreground leading-relaxed">
-              We built Catch a Flight so you never have to stress about travel again. Our AI finds the best flights, handles bookings, and manages disruptions — all so you can focus on the journey, not the logistics.
+              We built Catch a Flight so traditional travel agencies can match the speed and scale of the biggest OTAs — without losing the trust, expertise, and human accountability that make them irreplaceable. Your brand. Your customers. Our AI engine running quietly underneath.
             </p>
             <div className="grid sm:grid-cols-3 gap-4">
               {[
