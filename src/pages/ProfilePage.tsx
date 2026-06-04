@@ -134,7 +134,7 @@ const ProfilePage = () => {
               <User className="w-4 h-4 mr-2" /> Personal Info
             </TabsTrigger>
             <TabsTrigger value="travel" className="text-sm font-semibold px-5">
-              <Plane className="w-4 h-4 mr-2" /> Travel Details
+              <Building2 className="w-4 h-4 mr-2" /> Agency
             </TabsTrigger>
             <TabsTrigger value="activity" className="text-sm font-semibold px-5">
               <Shield className="w-4 h-4 mr-2" /> Activity
