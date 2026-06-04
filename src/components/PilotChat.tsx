@@ -191,9 +191,9 @@ const PilotChat = ({ onSearchComplete }: PilotChatProps) => {
           <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
             <Bot className="w-5 h-5 text-primary" />
           </div>
-          <div>
-            <h3 className="font-bold text-foreground">Travel Assistant</h3>
-            <p className="text-xs text-muted-foreground">Let's plan your trip</p>
+          <div className="flex-1">
+            <h3 className="font-bold text-foreground">AI Agent · Customer #4821</h3>
+            <p className="text-xs text-muted-foreground">Branded as your agency · You can take over anytime</p>
           </div>
         </div>
       </div>
