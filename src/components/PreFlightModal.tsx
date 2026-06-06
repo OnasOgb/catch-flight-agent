@@ -3,14 +3,19 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Button } from "@/components/ui/button";
-import { Plane, Luggage, ShieldCheck, DollarSign, Check } from "lucide-react";
+import { Luggage, ShieldCheck, DollarSign, Check } from "lucide-react";
+import type { Flight } from "@/lib/flights";
 
 interface PreFlightModalProps {
   open: boolean;
   onClose: () => void;
+  flight?: Flight;
 }
 
-const PreFlightModal = ({ open, onClose }: PreFlightModalProps) => {
+const PreFlightModal = ({ open, onClose, flight }: PreFlightModalProps) => {
+  const route = flight ? `${flight.from} → ${flight.to}` : "JFK → LHR";
+  const flightLabel = flight ? `${flight.flight} • ${route}` : "DL 402 • JFK → LHR";
+  const price = flight?.price ?? 489;
   const [checks, setChecks] = useState({ bags: false, visa: false, price: false });
   const [booked, setBooked] = useState(false);
   const allChecked = checks.bags && checks.visa && checks.price;
@@ -39,7 +44,7 @@ const PreFlightModal = ({ open, onClose }: PreFlightModalProps) => {
               {[
                 { key: "bags" as const, icon: Luggage, label: "Bags included", detail: "1 checked bag (23kg)" },
                 { key: "visa" as const, icon: ShieldCheck, label: "Visa verified", detail: "US → UK: No visa needed" },
-                { key: "price" as const, icon: DollarSign, label: "Price locked", detail: "$489 for 15 minutes" },
+                { key: "price" as const, icon: DollarSign, label: "Price locked", detail: `$${price} for 15 minutes` },
               ].map(item => (
                 <label key={item.key} className="flex items-center gap-4 p-4 rounded-xl bg-secondary/50 border border-border hover:border-primary/30 transition-all cursor-pointer">
                   <Checkbox
@@ -59,10 +64,10 @@ const PreFlightModal = ({ open, onClose }: PreFlightModalProps) => {
 
               <div className="bg-secondary/50 rounded-xl p-4 flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-muted-foreground">DL 402 • JFK → LHR</p>
-                  <p className="text-2xl font-extrabold text-primary">$489</p>
+                  <p className="text-sm text-muted-foreground">{flightLabel}</p>
+                  <p className="text-2xl font-extrabold text-primary">${price}</p>
                 </div>
-                <Plane className="w-8 h-8 text-muted-foreground/30" />
+                <Luggage className="w-8 h-8 text-muted-foreground/30" />
               </div>
 
               <Button className="w-full" disabled={!allChecked} onClick={handleBook}>

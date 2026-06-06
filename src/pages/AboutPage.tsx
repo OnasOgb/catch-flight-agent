@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Plane, Shield, Lock, BookOpen } from "lucide-react";
+import { Compass, Shield, Lock, BookOpen } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import AppHeader from "@/components/AppHeader";
 
@@ -10,14 +10,14 @@ const AboutPage = () => (
 
     <div className="max-w-2xl mx-auto px-6 py-10">
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-        <h1 className="text-2xl font-extrabold text-foreground mb-1">About Catch a Flight</h1>
+        <h1 className="text-2xl font-extrabold text-foreground mb-1">About Catch Flights</h1>
         <p className="text-muted-foreground mb-8">White-label AI for travel agencies</p>
       </motion.div>
 
       <Tabs defaultValue="mission" className="space-y-6">
         <TabsList className="bg-secondary/50 h-11">
           <TabsTrigger value="mission" className="text-sm font-semibold px-5">
-            <Plane className="w-4 h-4 mr-2" /> Our Mission
+            <Compass className="w-4 h-4 mr-2" /> Our Mission
           </TabsTrigger>
           <TabsTrigger value="tos" className="text-sm font-semibold px-5">
             <BookOpen className="w-4 h-4 mr-2" /> Terms
@@ -31,7 +31,7 @@ const AboutPage = () => (
           <div className="bg-card rounded-2xl p-8 border border-border shadow-sm space-y-6">
             <h2 className="text-xl font-bold text-foreground">Putting agencies back on the front foot</h2>
             <p className="text-muted-foreground leading-relaxed">
-              We built Catch a Flight so traditional travel agencies can match the speed and scale of the biggest OTAs — without losing the trust, expertise, and human accountability that make them irreplaceable. Your brand. Your customers. Our AI engine running quietly underneath.
+              We built Catch Flights so traditional travel agencies can match the speed and scale of the biggest OTAs — without losing the trust, expertise, and human accountability that make them irreplaceable. Your brand. Your customers. Our AI engine running quietly underneath.
             </p>
             <div className="grid sm:grid-cols-3 gap-4">
               {[
@@ -54,7 +54,7 @@ const AboutPage = () => (
               {[
                 { title: "How AI booking works", content: "When you set autonomy to 'Book within rules' or 'Full autopilot', the AI books on behalf of your customers within the policies you define. Your team can override or take over any conversation at any time." },
                 { title: "Accuracy & oversight", content: "All AI actions are logged and auditable. Supervisors should review flagged exceptions; baggage, fare class, and visa requirements remain the agency's responsibility to verify." },
-                { title: "Refunds & compensation", content: "Catch a Flight automatically files EU261 and similar compensation claims on the agency's behalf. Refund policies follow each airline's terms — the agency remains the booking party of record." },
+                { title: "Refunds & compensation", content: "Catch Flights automatically files EU261 and similar compensation claims on the agency's behalf. Refund policies follow each airline's terms — the agency remains the booking party of record." },
               ].map((item, i) => (
                 <AccordionItem key={i} value={`item-${i}`} className="border border-border rounded-xl px-4">
                   <AccordionTrigger className="text-sm font-semibold text-foreground hover:no-underline">
@@ -75,7 +75,7 @@ const AboutPage = () => (
               <Shield className="w-5 h-5 text-primary" /> Your data is safe
             </h2>
             {[
-              { title: "Your customers' data stays yours", desc: "Catch a Flight processes data on the agency's behalf. We never sell it, share it with OTAs, or use it to train external models." },
+              { title: "Your customers' data stays yours", desc: "Catch Flights processes data on the agency's behalf. We never sell it, share it with OTAs, or use it to train external models." },
               { title: "Encrypted & SOC2-aligned", desc: "Customer PII and payment details are encrypted in transit and at rest using industry-standard security." },
               { title: "You're in control", desc: "Full export and deletion of agency and customer data on request. Granular role-based access for your team." },
             ].map((item, i) => (

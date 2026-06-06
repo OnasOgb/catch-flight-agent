@@ -50,9 +50,11 @@ const stepQuestions: Record<ConversationStep, string> = {
 
 interface PilotChatProps {
   onSearchComplete?: (details: Record<string, string>) => void;
+  /** Hide the built-in supervisor header so a host page can supply its own. */
+  hideHeader?: boolean;
 }
 
-const PilotChat = ({ onSearchComplete }: PilotChatProps) => {
+const PilotChat = ({ onSearchComplete, hideHeader = false }: PilotChatProps) => {
   const [messages, setMessages] = useState<Message[]>([
     { role: "agent", content: stepQuestions.greeting },
   ]);
@@ -186,17 +188,19 @@ const PilotChat = ({ onSearchComplete }: PilotChatProps) => {
 
   return (
     <div className="h-full flex flex-col">
-      <div className="p-4 border-b border-border">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
-            <Bot className="w-5 h-5 text-primary" />
-          </div>
-          <div className="flex-1">
-            <h3 className="font-bold text-foreground">AI Agent · Customer #4821</h3>
-            <p className="text-xs text-muted-foreground">Branded as your agency · You can take over anytime</p>
+      {!hideHeader && (
+        <div className="p-4 border-b border-border">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+              <Bot className="w-5 h-5 text-primary" />
+            </div>
+            <div className="flex-1">
+              <h3 className="font-bold text-foreground">AI Agent · Customer #4821</h3>
+              <p className="text-xs text-muted-foreground">Branded as your agency · You can take over anytime</p>
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
       <div className="flex-1 overflow-y-auto p-4 space-y-4">
         {messages.map((msg, i) => (

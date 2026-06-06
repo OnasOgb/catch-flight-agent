@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Plane, LogOut, Home, User, Info, Menu, X } from "lucide-react";
+import { LogOut, Home, User, Info, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
@@ -43,10 +43,7 @@ const AppHeader = ({ activePage }: AppHeaderProps) => {
   return (
     <header className="flex items-center justify-between px-4 md:px-6 py-3 border-b border-border bg-card">
       <a href="/dashboard" className="flex items-center gap-2">
-        <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center">
-          <Plane className="w-5 h-5 text-primary" />
-        </div>
-        <span className="font-extrabold text-lg text-foreground">Catch a Flight</span>
+        <span className="font-extrabold text-lg text-foreground">Catch Flights</span>
       </a>
 
       {/* Desktop nav */}
@@ -70,8 +67,7 @@ const AppHeader = ({ activePage }: AppHeaderProps) => {
         <SheetContent side="right" className="w-72 p-0">
           <div className="flex flex-col h-full">
             <div className="flex items-center gap-2 px-4 py-4 border-b border-border">
-              <Plane className="w-5 h-5 text-primary" />
-              <span className="font-extrabold text-lg text-foreground">Catch a Flight</span>
+              <span className="font-extrabold text-lg text-foreground">Catch Flights</span>
             </div>
             <nav className="flex flex-col gap-1 p-3 flex-1">
               <NavLinks mobile />

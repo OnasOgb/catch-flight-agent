@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
-import { Plane, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
 
 const AuthPage = () => {
   const [email, setEmail] = useState("");
@@ -47,12 +47,7 @@ const AuthPage = () => {
       >
         {/* Logo */}
         <div className="text-center mb-10">
-          <div className="inline-flex items-center gap-3 mb-3">
-            <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center">
-              <Plane className="w-7 h-7 text-primary" />
-            </div>
-          </div>
-          <h1 className="text-3xl font-extrabold text-foreground">Catch a Flight</h1>
+          <h1 className="text-3xl font-extrabold text-foreground">Catch Flights</h1>
           <p className="text-muted-foreground mt-1">Agency operator console</p>
         </div>
 

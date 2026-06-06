@@ -1,6 +1,5 @@
 import { motion } from "framer-motion";
 import {
-  Plane,
   Bot,
   Users,
   Building2,
@@ -64,10 +63,7 @@ const LandingPage = () => {
       <header className="sticky top-0 z-40 bg-background/80 backdrop-blur-md border-b border-border">
         <div className="max-w-6xl mx-auto px-4 md:px-6 h-16 flex items-center justify-between">
           <a href="/" className="flex items-center gap-2">
-            <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center">
-              <Plane className="w-5 h-5 text-primary" />
-            </div>
-            <span className="font-extrabold text-lg text-foreground">Catch a Flight</span>
+            <span className="font-extrabold text-lg text-foreground">Catch Flights</span>
           </a>
           <nav className="hidden md:flex items-center gap-7 text-sm font-semibold text-muted-foreground">
             <a href="#problem" className="hover:text-foreground transition">Why now</a>
@@ -91,14 +87,11 @@ const LandingPage = () => {
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-primary/5 via-background to-background" />
         <div className="max-w-6xl mx-auto px-4 md:px-6 pt-16 pb-20 md:pt-24 md:pb-28 grid md:grid-cols-2 gap-12 items-center">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <Badge className="bg-primary/10 text-primary border-0 mb-5 font-semibold">
-              <Sparkles className="w-3.5 h-3.5 mr-1" /> White-label AI for travel agencies
-            </Badge>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-foreground leading-tight tracking-tight">
               The AI travel agent that works under your brand.
             </h1>
             <p className="mt-5 text-lg text-muted-foreground leading-relaxed max-w-xl">
-              Catch a Flight gives traditional travel agencies the speed and scale of the biggest OTAs — without losing the trust, expertise, and human accountability that make you irreplaceable.
+              Catch Flights gives traditional travel agencies the speed and scale of the biggest OTAs — without losing the trust, expertise, and human accountability that make you irreplaceable.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row gap-3">
               <Button asChild size="lg" className="h-12 px-6 text-base">
@@ -129,7 +122,7 @@ const LandingPage = () => {
                   </div>
                   <div>
                     <p className="text-sm font-bold text-foreground">Sunrise Travel Assistant</p>
-                    <p className="text-[10px] text-muted-foreground">powered by Catch a Flight</p>
+                    <p className="text-[10px] text-muted-foreground">powered by Catch Flights</p>
                   </div>
                 </div>
                 <span className="flex items-center gap-1 text-xs text-success font-semibold">
@@ -173,6 +166,12 @@ const LandingPage = () => {
                 <p className="text-sm font-bold text-foreground">412 sources · 2.4s</p>
               </div>
             </div>
+            <a
+              href="/chat"
+              className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+            >
+              Try this as a traveler <ArrowRight className="w-4 h-4" />
+            </a>
           </motion.div>
         </div>
       </section>
@@ -207,7 +206,7 @@ const LandingPage = () => {
         <div className="text-center max-w-2xl mx-auto mb-14">
           <Badge variant="outline" className="mb-4 font-semibold">The platform</Badge>
           <h2 className="text-3xl md:text-4xl font-extrabold text-foreground tracking-tight">
-            Five ways Catch a Flight makes your agency competitive again.
+            Five ways Catch Flights makes your agency competitive again.
           </h2>
           <p className="mt-4 text-muted-foreground text-lg">
             Built specifically to turn traditional agencies into AI-supervising operations that out-deliver OTAs.
@@ -255,7 +254,7 @@ const LandingPage = () => {
               Your brand. Your domain. Our engine.
             </h2>
             <p className="mt-4 text-muted-foreground text-lg">
-              Catch a Flight deploys under your identity in three steps. We stay invisible — you stay accountable.
+              Catch Flights deploys under your identity in three steps. We stay invisible — you stay accountable.
             </p>
           </div>
 
@@ -302,7 +301,7 @@ const LandingPage = () => {
             Ready to put your agency back on the front foot?
           </h2>
           <p className="mt-5 text-lg opacity-90 max-w-2xl mx-auto">
-            Get a personalized demo with your logo, your colors, and a sample of your inventory. We'll show you exactly how Catch a Flight performs against the OTAs you compete with.
+            Get a personalized demo with your logo, your colors, and a sample of your inventory. We'll show you exactly how Catch Flights performs against the OTAs you compete with.
           </p>
           <div className="mt-9 flex flex-col sm:flex-row justify-center gap-3">
             <Button asChild size="lg" variant="secondary" className="h-12 px-7 text-base">
@@ -319,9 +318,8 @@ const LandingPage = () => {
       <footer className="border-t border-border bg-card">
         <div className="max-w-6xl mx-auto px-4 md:px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            <Plane className="w-5 h-5 text-primary" />
-            <span className="font-extrabold text-foreground">Catch a Flight</span>
-            <span className="text-sm text-muted-foreground ml-2">White-label AI for travel agencies.</span>
+            <span className="font-extrabold text-foreground">Catch Flights</span>
+            <span className="text-sm text-muted-foreground ml-2">AI assistant for travel agencies.</span>
           </div>
           <div className="flex items-center gap-6 text-sm text-muted-foreground">
             <a href="/about" className="hover:text-foreground transition">About</a>

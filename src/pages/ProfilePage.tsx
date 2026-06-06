@@ -2,7 +2,7 @@ import { useState, useRef } from "react";
 import { motion } from "framer-motion";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
-import { User, MapPin, Globe, Plane, Building2, Shield, Clock, Briefcase, Phone, Mail, Pencil, Camera, Check, X, Users } from "lucide-react";
+import { User, MapPin, Globe, Building2, Shield, Clock, Briefcase, Phone, Mail, Pencil, Camera, Check, X, Users } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import AppHeader from "@/components/AppHeader";
 import { useToast } from "@/hooks/use-toast";
@@ -74,7 +74,7 @@ const ProfilePage = () => {
     { key: "agencyName" as const, label: "Agency Name", icon: Building2 },
     { key: "website" as const, label: "Website", icon: Globe },
     { key: "teamSize" as const, label: "Team Size", icon: Users },
-    { key: "markets" as const, label: "Primary Markets", icon: Plane },
+    { key: "markets" as const, label: "Primary Markets", icon: MapPin },
     { key: "autonomy" as const, label: "Default AI Autonomy", icon: Shield },
   ];
 

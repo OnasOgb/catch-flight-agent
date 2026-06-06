@@ -2,24 +2,16 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
-import { Plane, Search, AlertTriangle, Clock, Star, MapPin, Bot, Users, Activity } from "lucide-react";
+import { Search, AlertTriangle, MapPin, Bot, Users, Activity } from "lucide-react";
 import AppHeader from "@/components/AppHeader";
 import PilotChat from "@/components/PilotChat";
 import PreFlightModal from "@/components/PreFlightModal";
-
-const generateFlights = (details: Record<string, string>) => {
-  const from = (details.origin || "JFK").toUpperCase();
-  const to = (details.destination || "LHR").toUpperCase();
-  return [
-    { id: 1, airline: "Delta", flight: "DL 402", from, to, price: 489, departure: "08:30", arrival: "20:15", duration: "7h 45m", onTime: 94, badge: "Best Value" },
-    { id: 2, airline: "British Airways", flight: "BA 178", from, to, price: 542, departure: "21:00", arrival: "09:05+1", duration: "8h 05m", onTime: 88, badge: "Red-Eye" },
-    { id: 3, airline: "Norse Atlantic", flight: "N0 102", from, to, price: 299, departure: "17:30", arrival: "05:45+1", duration: "8h 15m", onTime: 79, badge: "Budget" },
-  ];
-};
+import FlightCard from "@/components/FlightCard";
+import { generateFlights, type Flight } from "@/lib/flights";
 
 const DashboardPage = () => {
-  const [showPreFlight, setShowPreFlight] = useState(false);
-  const [flights, setFlights] = useState<ReturnType<typeof generateFlights> | null>(null);
+  const [selectedFlight, setSelectedFlight] = useState<Flight | null>(null);
+  const [flights, setFlights] = useState<Flight[] | null>(null);
   const [travelDetails, setTravelDetails] = useState<Record<string, string>>({});
 
   const handleSearchComplete = (details: Record<string, string>) => {
@@ -36,7 +28,8 @@ const DashboardPage = () => {
         <div className="flex items-center gap-2"><Bot className="w-4 h-4 text-primary" /><span className="font-semibold text-foreground">14</span><span className="text-muted-foreground">active AI chats</span></div>
         <div className="flex items-center gap-2"><Users className="w-4 h-4 text-primary" /><span className="font-semibold text-foreground">3</span><span className="text-muted-foreground">awaiting human</span></div>
         <div className="flex items-center gap-2"><Activity className="w-4 h-4 text-success" /><span className="font-semibold text-foreground">2.4s</span><span className="text-muted-foreground">avg response</span></div>
-        <div className="ml-auto text-xs text-muted-foreground">Supervising as <span className="font-semibold text-foreground">Sunrise Travel</span> · Autopilot mode</div>
+        <a href="/chat" className="ml-auto text-xs font-semibold text-primary hover:underline">Preview customer view ↗</a>
+        <div className="text-xs text-muted-foreground">Supervising as <span className="font-semibold text-foreground">Sunrise Travel</span> · Autopilot mode</div>
       </div>
 
       <div className="flex-1 flex overflow-hidden">
@@ -61,7 +54,7 @@ const DashboardPage = () => {
                   <Search className="w-4 h-4 mr-2" /> Options surfaced
                 </TabsTrigger>
                 <TabsTrigger value="trips" className="text-sm font-semibold px-5">
-                  <Plane className="w-4 h-4 mr-2" /> Booked trips
+                  <MapPin className="w-4 h-4 mr-2" /> Booked trips
                 </TabsTrigger>
               </TabsList>
             </div>
@@ -75,7 +68,7 @@ const DashboardPage = () => {
                     className="flex flex-col items-center justify-center py-20 text-center"
                   >
                     <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-4">
-                      <Plane className="w-8 h-8 text-primary" />
+                      <Search className="w-8 h-8 text-primary" />
                     </div>
                     <h2 className="text-xl font-bold text-foreground mb-2">No active search</h2>
                     <p className="text-muted-foreground max-w-sm">
@@ -102,44 +95,12 @@ const DashboardPage = () => {
                     )}
 
                     {flights.map((flight, i) => (
-                      <motion.div
+                      <FlightCard
                         key={flight.id}
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: i * 0.1 }}
-                        className="bg-card rounded-2xl p-5 border border-border shadow-sm hover:shadow-md transition-shadow cursor-pointer"
-                        onClick={() => setShowPreFlight(true)}
-                      >
-                        <div className="flex items-center justify-between mb-3">
-                          <span className="text-sm text-muted-foreground">{flight.airline} • {flight.flight}</span>
-                          <Badge className="bg-primary/10 text-primary border-0 text-xs font-semibold">{flight.badge}</Badge>
-                        </div>
-
-                        <div className="flex items-center justify-between">
-                          <div className="flex items-center gap-6">
-                            <div>
-                              <p className="text-2xl font-extrabold text-foreground">{flight.from}</p>
-                              <p className="text-sm text-muted-foreground">{flight.departure}</p>
-                            </div>
-                            <div className="flex items-center gap-2 text-muted-foreground">
-                              <div className="w-10 h-px bg-border" />
-                              <Plane className="w-4 h-4 text-primary" />
-                              <div className="w-10 h-px bg-border" />
-                            </div>
-                            <div>
-                              <p className="text-2xl font-extrabold text-foreground">{flight.to}</p>
-                              <p className="text-sm text-muted-foreground">{flight.arrival}</p>
-                            </div>
-                          </div>
-                          <p className="text-3xl font-extrabold text-primary">${flight.price}</p>
-                        </div>
-
-                        <div className="flex items-center gap-4 mt-3 text-sm text-muted-foreground">
-                          <span className="flex items-center gap-1"><Clock className="w-4 h-4" /> {flight.duration}</span>
-                          <span className="flex items-center gap-1"><Star className="w-4 h-4" /> {flight.onTime}% on-time</span>
-                          <span>Direct</span>
-                        </div>
-                      </motion.div>
+                        flight={flight}
+                        index={i}
+                        onSelect={setSelectedFlight}
+                      />
                     ))}
                   </>
                 )}
@@ -177,7 +138,11 @@ const DashboardPage = () => {
         </div>
       </div>
 
-      <PreFlightModal open={showPreFlight} onClose={() => setShowPreFlight(false)} />
+      <PreFlightModal
+        open={selectedFlight !== null}
+        flight={selectedFlight ?? undefined}
+        onClose={() => setSelectedFlight(null)}
+      />
     </div>
   );
 };

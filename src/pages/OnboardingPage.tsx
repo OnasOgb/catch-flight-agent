@@ -1,7 +1,7 @@
 import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Palette, Database, Bot, Plane, ChevronRight, ChevronLeft, Hand, Handshake, Sparkles, Building2, User, Globe, Briefcase, Users, Camera } from "lucide-react";
+import { Palette, Database, Bot, MapPin, ChevronRight, ChevronLeft, Hand, Handshake, Sparkles, Building2, User, Globe, Briefcase, Users, Camera } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 const howItWorksCards = [
@@ -22,7 +22,7 @@ const profileFields = [
   { key: "role", label: "Your Role", placeholder: "Operations Lead", icon: Briefcase },
   { key: "website", label: "Agency Website", placeholder: "sunrisetravel.com", icon: Globe },
   { key: "teamSize", label: "Team Size", placeholder: "e.g. 12 agents", icon: Users },
-  { key: "markets", label: "Primary Markets", placeholder: "e.g. US, EU, LatAm", icon: Plane },
+  { key: "markets", label: "Primary Markets", placeholder: "e.g. US, EU, LatAm", icon: MapPin },
 ];
 
 const OnboardingPage = () => {
@@ -59,7 +59,7 @@ const OnboardingPage = () => {
             {step === 0 && (
               <motion.div key="s0" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} className="space-y-8">
                 <div className="text-center">
-                  <h2 className="text-2xl font-extrabold text-foreground mb-2">How Catch a Flight works for your agency</h2>
+                  <h2 className="text-2xl font-extrabold text-foreground mb-2">How Catch Flights works for your agency</h2>
                   <p className="text-muted-foreground">Three steps to a white-labeled AI fleet</p>
                 </div>
                 <div className="space-y-4">
@@ -176,7 +176,7 @@ const OnboardingPage = () => {
             </Button>
           ) : (
             <Button onClick={() => { window.location.href = "/dashboard"; }} className="gap-2">
-              Launch Console <Plane className="w-5 h-5" />
+              Launch Console <ChevronRight className="w-5 h-5" />
             </Button>
           )}
         </div>
